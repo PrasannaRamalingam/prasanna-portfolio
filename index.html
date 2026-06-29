@@ -3,247 +3,650 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Prasanna R — Program Manager | GenAI Consultant | Product Builder</title>
+<title>Prasanna R — Program Manager · GenAI Consultant · Product Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#07090F;--bg2:#0C1018;--bg3:#111825;
-  --surface:rgba(255,255,255,0.05);--surface2:rgba(255,255,255,0.09);
-  --border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.16);
-  --teal:#2DD4BF;--teal2:#5EEAD4;--teal-dim:rgba(45,212,191,0.11);
-  --white:#EEF5FF;--muted:#7A8BA0;--muted2:#445060;--text:#B8C8D8;
+  --ink:#0F1520;
+  --ink2:#1E293B;
+  --ink3:#2D3B4F;
+  --paper:#F7F5F2;
+  --paper2:#EFECE8;
+  --paper3:#E6E2DC;
+  --gold:#B8956A;
+  --gold2:#D4AE85;
+  --gold-dim:rgba(184,149,106,0.12);
+  --body:#3D4F63;
+  --muted:#7A8BA0;
+  --muted2:#A8B4C0;
+  --rule:rgba(184,149,106,0.25);
+  --rule2:rgba(184,149,106,0.12);
+  --white:#FFFFFF;
 }
+
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
-::-webkit-scrollbar{width:3px;}
-::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px;}
+body{background:var(--paper);color:var(--body);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--paper3);border-radius:2px;}
+
+/* FADE-IN ON SCROLL — the single motion signature */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.in{opacity:1;transform:none;}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:999;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(7,9,15,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
-.nav-logo{font-size:17px;font-weight:800;color:var(--white);}
-.nav-logo em{font-style:normal;color:var(--teal);}
-.nav-links{display:none;gap:20px;align-items:center;}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s;cursor:pointer;}
-.nav-links a:hover{color:var(--teal);}
-.nav-ai{background:var(--teal);color:#07090F;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;border:none;cursor:pointer;font-family:inherit;}
-.nav-ai:hover{background:var(--teal2);}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;
+  background:rgba(247,245,242,0.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:700;color:var(--ink);
+  letter-spacing:-0.3px;
+}
+.nav-logo em{font-style:normal;color:var(--gold);}
+.nav-links{display:none;gap:32px;align-items:center;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:12.5px;
+  font-weight:500;letter-spacing:0.3px;text-transform:uppercase;
+  transition:color .2s;cursor:pointer;
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-cta{
+  background:var(--ink);color:var(--paper);
+  padding:9px 20px;border-radius:4px;font-size:12px;
+  font-weight:600;border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;letter-spacing:0.4px;
+  text-transform:uppercase;transition:background .2s;
+}
+.nav-cta:hover{background:var(--ink2);}
 .hbg{display:flex;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
-.hbg span{width:22px;height:2px;background:var(--white);border-radius:2px;}
-.mob-menu{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(7,9,15,0.99);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.hbg span{width:22px;height:1.5px;background:var(--ink);border-radius:1px;}
+.mob-menu{
+  display:none;position:fixed;top:64px;left:0;right:0;bottom:0;
+  background:var(--paper);z-index:998;
+  flex-direction:column;align-items:center;justify-content:center;gap:32px;
+}
 .mob-menu.open{display:flex;}
-.mob-menu a{color:var(--white);text-decoration:none;font-size:22px;font-weight:700;cursor:pointer;}
-.mob-menu a:hover{color:var(--teal);}
-.mob-close{position:absolute;top:14px;right:20px;background:none;border:none;color:var(--white);font-size:26px;cursor:pointer;line-height:1;}
+.mob-menu a{
+  color:var(--ink);text-decoration:none;font-size:20px;
+  font-family:'Playfair Display',serif;font-weight:600;cursor:pointer;
+}
+.mob-menu a:hover{color:var(--gold);}
+.mob-close{position:absolute;top:18px;right:24px;background:none;border:none;color:var(--ink);font-size:22px;cursor:pointer;}
 
 /* HERO */
-#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:90px 20px 60px;position:relative;overflow:hidden;background:var(--bg);text-align:center;}
-.hglow{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(45,212,191,0.06) 0%,transparent 70%);pointer-events:none;}
-.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(45,212,191,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,191,0.025) 1px,transparent 1px);background-size:50px 50px;}
-.hero-inner{position:relative;z-index:1;max-width:720px;width:100%;}
-.badge{display:inline-flex;align-items:center;gap:7px;background:var(--teal-dim);border:1px solid rgba(45,212,191,0.2);border-radius:100px;padding:5px 14px;font-size:11px;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:22px;font-weight:600;}
-.bdot{width:5px;height:5px;border-radius:50%;background:var(--teal);animation:blink 2s infinite;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
-.hname{font-size:clamp(48px,11vw,88px);font-weight:800;color:var(--white);letter-spacing:-3px;line-height:1;margin-bottom:8px;}
-.hname em{font-style:normal;color:var(--teal);}
-.hhl{font-size:clamp(13px,3.5vw,17px);color:var(--muted);font-weight:400;margin-bottom:12px;}
-.htag{font-size:clamp(15px,4vw,21px);font-weight:700;color:var(--teal);margin-bottom:14px;}
-.hsub{font-size:14px;color:var(--muted);max-width:500px;margin:0 auto 32px;line-height:1.85;font-weight:300;}
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:100px 28px 72px;
+  position:relative;
+  background:var(--ink);
+  overflow:hidden;
+}
+.hero-ruled-bg{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 79px,
+    rgba(255,255,255,0.025) 79px,
+    rgba(255,255,255,0.025) 80px
+  );
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:780px;width:100%;}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:28px;
+}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--gold);}
+.hero-eyebrow-text{
+  font-size:11px;font-weight:600;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;
+}
+.hero-status{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;color:rgba(255,255,255,0.45);
+  letter-spacing:1px;text-transform:uppercase;
+  margin-left:8px;
+}
+.status-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold);opacity:.8;
+  animation:pulse 3s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:.8;}50%{opacity:.35;}}
 
-/* COUNTERS */
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
-.hero-tag-pill{background:var(--surface);border:1px solid var(--border2);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--white);display:flex;align-items:center;gap:7px;transition:all .2s;text-decoration:none;}
-.hero-tag-pill:hover{border-color:var(--teal);color:var(--teal);}
-.hero-tag-pill em{font-style:normal;color:var(--teal);}
-
-/* BUTTONS */
-.hbtns{display:flex;flex-direction:column;gap:10px;align-items:stretch;}
-.btn-p{background:var(--teal);color:#07090F;padding:14px 24px;border-radius:10px;border:none;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;font-family:inherit;}
-.btn-p:hover{background:var(--teal2);}
-.btn-g{background:transparent;color:var(--white);padding:14px 24px;border-radius:10px;border:1px solid var(--border2);font-weight:500;font-size:14px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;cursor:pointer;font-family:inherit;}
-.btn-g:hover{border-color:var(--teal);color:var(--teal);}
-.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.btn-s{background:var(--surface);color:var(--muted);padding:12px;border-radius:10px;border:1px solid var(--border);font-size:13px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;font-weight:500;}
-.btn-s:hover{border-color:var(--teal);color:var(--teal);}
+.hname{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,10vw,92px);
+  font-weight:700;
+  color:#F0EDE8;
+  letter-spacing:-2px;
+  line-height:1;
+  margin-bottom:6px;
+}
+.hname em{font-style:normal;color:var(--gold);}
+.h-divider{
+  width:100%;height:1px;
+  background:linear-gradient(to right,var(--gold),rgba(184,149,106,0.1));
+  margin:20px 0;
+}
+.hhl{
+  font-size:clamp(14px,3vw,17px);
+  color:rgba(240,237,232,0.55);
+  font-weight:300;
+  letter-spacing:0.5px;
+  margin-bottom:20px;
+}
+.htag{
+  font-size:clamp(17px,3.5vw,22px);
+  font-weight:400;
+  color:#F0EDE8;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  margin-bottom:16px;
+}
+.hsub{
+  font-size:14px;color:rgba(240,237,232,0.5);
+  max-width:520px;margin-bottom:40px;
+  line-height:1.9;font-weight:300;
+}
+.hbtns{display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+.btn-p{
+  background:var(--gold);color:var(--ink);
+  padding:14px 28px;border-radius:4px;border:none;
+  font-weight:600;font-size:13px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:all .2s;font-family:'Inter',sans-serif;
+  letter-spacing:0.2px;
+}
+.btn-p:hover{background:var(--gold2);}
+.btn-g{
+  background:transparent;color:#F0EDE8;
+  padding:14px 28px;border-radius:4px;
+  border:1px solid rgba(255,255,255,0.18);
+  font-weight:400;font-size:13px;
+  text-decoration:none;display:inline-flex;
+  align-items:center;gap:9px;transition:all .2s;
+  cursor:pointer;font-family:'Inter',sans-serif;
+}
+.btn-g:hover{border-color:var(--gold);color:var(--gold);}
+.hero-links{display:flex;gap:20px;margin-top:16px;flex-wrap:wrap;}
+.hero-link{
+  font-size:12px;font-weight:500;color:rgba(255,255,255,0.35);
+  text-decoration:none;letter-spacing:0.3px;
+  transition:color .2s;border-bottom:1px solid transparent;
+  padding-bottom:1px;
+}
+.hero-link:hover{color:var(--gold);border-bottom-color:var(--gold);}
+.hero-meta{
+  position:absolute;bottom:40px;right:28px;
+  display:none;
+  flex-direction:column;gap:4px;align-items:flex-end;
+}
+.meta-stat{text-align:right;}
+.meta-num{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;color:var(--gold);
+  letter-spacing:-1px;line-height:1;
+}
+.meta-lbl{
+  font-size:10px;color:rgba(255,255,255,0.3);
+  letter-spacing:1px;text-transform:uppercase;
+  margin-top:2px;
+}
+.meta-divider{width:1px;height:48px;background:rgba(184,149,106,0.3);align-self:center;margin:0 16px;}
 
 /* SECTIONS */
-section{padding:64px 20px;background:var(--bg);}
-section.alt{background:var(--bg2);}
-.eye{font-size:11px;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;font-weight:700;}
-h2{font-size:clamp(24px,6vw,38px);font-weight:800;color:var(--white);letter-spacing:-1.5px;margin-bottom:32px;line-height:1.1;}
-h2 em{font-style:normal;color:var(--teal);}
+section{padding:72px 28px;background:var(--paper);}
+section.alt{background:var(--paper2);}
+section.dark{background:var(--ink);color:#F0EDE8;}
+
+.section-label{
+  display:flex;align-items:center;gap:12px;margin-bottom:12px;
+}
+.section-line{width:32px;height:1px;background:var(--gold);}
+.section-eye{
+  font-size:10.5px;font-weight:600;color:var(--gold);
+  letter-spacing:2.5px;text-transform:uppercase;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,5vw,40px);
+  font-weight:700;color:var(--ink);
+  letter-spacing:-1px;margin-bottom:36px;
+  line-height:1.1;
+}
+h2 em{font-style:italic;color:var(--gold);}
+section.dark h2{color:#F0EDE8;}
 
 /* ABOUT */
-.about-p{color:var(--muted);margin-bottom:14px;font-size:14px;line-height:1.85;}
-.about-p strong{color:var(--white);font-weight:600;}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
-.chip{font-size:12px;padding:6px 12px;border-radius:8px;background:var(--teal-dim);border:1px solid rgba(45,212,191,0.18);color:var(--teal);font-weight:500;}
-.about-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:28px;}
-.ac{padding:20px 16px;background:var(--bg3);border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.about-p{
+  color:var(--body);margin-bottom:16px;
+  font-size:14.5px;line-height:1.9;
+}
+.about-p strong{color:var(--ink);font-weight:600;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px;}
+.chip{
+  font-size:12px;padding:6px 13px;border-radius:3px;
+  background:var(--white);
+  border:1px solid var(--paper3);
+  color:var(--body);font-weight:500;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--gold);color:var(--ink);}
+.about-counters{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--rule);
+  border-radius:6px;overflow:hidden;
+  margin-top:36px;
+  background:var(--white);
+}
+.ac{
+  padding:24px 20px;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
 .ac:nth-child(3),.ac:nth-child(6){border-right:none;}
 .ac:nth-child(4),.ac:nth-child(5),.ac:nth-child(6){border-bottom:none;}
-.acnum{font-size:26px;font-weight:800;color:var(--teal);letter-spacing:-1px;line-height:1;}
-.aclbl{font-size:10px;color:var(--muted2);text-transform:uppercase;letter-spacing:.7px;margin-top:5px;font-weight:600;}
-
-
+.acnum{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;color:var(--gold);
+  letter-spacing:-1px;line-height:1;
+}
+.aclbl{
+  font-size:10px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;
+  margin-top:6px;font-weight:500;
+}
 
 /* EXPERIENCE */
-.ecard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px;transition:border-color .25s;}
-.ecard:hover{border-color:rgba(45,212,191,0.25);}
-.eco{font-size:18px;font-weight:800;color:var(--white);}
-.erole{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-top:4px;}
-.eperiod{display:inline-block;font-size:11px;color:var(--muted2);background:var(--surface);border:1px solid var(--border);padding:3px 9px;border-radius:4px;margin-top:8px;margin-bottom:14px;}
+.exp-rule{height:1px;background:var(--rule2);margin-bottom:32px;}
+.ecard{
+  padding:28px 0;
+  border-bottom:1px solid var(--rule2);
+  position:relative;
+}
+.ecard:last-of-type{border-bottom:none;}
+.ecard-inner{transition:transform .2s;}
+.eco{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;color:var(--ink);
+  margin-bottom:4px;
+}
+.erole{
+  font-size:12px;color:var(--gold);font-weight:600;
+  letter-spacing:0.5px;text-transform:uppercase;margin-top:2px;
+}
+.eperiod{
+  display:inline-block;font-size:11px;color:var(--muted);
+  background:var(--paper2);border:1px solid var(--rule);
+  padding:3px 10px;border-radius:3px;
+  margin:10px 0 16px;font-weight:500;letter-spacing:0.3px;
+}
 .ebl{list-style:none;}
-.ebl li{font-size:13px;color:var(--muted);padding:.35rem 0 .35rem 15px;position:relative;border-bottom:1px solid rgba(255,255,255,0.03);}
+.ebl li{
+  font-size:13.5px;color:var(--body);
+  padding:.4rem 0 .4rem 20px;
+  position:relative;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  line-height:1.75;
+}
 .ebl li:last-child{border-bottom:none;}
-.ebl li::before{content:"→";position:absolute;left:0;color:var(--teal);font-size:11px;top:6px;}
-.ebl li strong{color:var(--white);}
-.etags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
-.etag{font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 9px;border-radius:4px;}
-.xbtn{background:none;border:1px solid var(--border);color:var(--muted);padding:10px 20px;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s;margin-top:4px;width:100%;font-family:inherit;}
-.xbtn:hover{border-color:var(--teal);color:var(--teal);}
-.early{display:none;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:10px;}
+.ebl li::before{
+  content:'';position:absolute;left:0;top:12px;
+  width:8px;height:1px;background:var(--gold);
+}
+.ebl li strong{color:var(--ink);font-weight:600;}
+.etags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.etag{
+  font-size:11px;background:var(--gold-dim);
+  border:1px solid rgba(184,149,106,0.2);
+  color:var(--gold);padding:3px 10px;border-radius:3px;font-weight:500;
+}
+.xbtn{
+  background:none;border:1px solid var(--rule);color:var(--muted);
+  padding:10px 22px;border-radius:4px;font-size:12.5px;
+  cursor:pointer;transition:all .2s;margin-top:8px;
+  font-family:'Inter',sans-serif;font-weight:500;letter-spacing:0.3px;
+}
+.xbtn:hover{border-color:var(--gold);color:var(--ink);}
+.early{
+  display:none;background:var(--paper2);
+  border:1px solid var(--rule2);border-radius:6px;
+  padding:16px;margin-top:12px;
+}
 .early.open{display:block;}
-.ei{padding:10px 0;border-bottom:1px solid var(--border);}
+.ei{padding:12px 0;border-bottom:1px solid var(--rule2);}
 .ei:last-child{border-bottom:none;}
-.eico{font-size:13px;color:var(--white);font-weight:600;}
-.eirl{font-size:11px;color:var(--muted);}
-.eipr{font-size:11px;color:var(--muted2);margin-top:2px;}
+.eico{font-size:13px;color:var(--ink);font-weight:600;}
+.eirl{font-size:12px;color:var(--body);}
+.eipr{font-size:11px;color:var(--muted);margin-top:2px;}
 
 /* PROJECTS */
-.pgrid{display:grid;grid-template-columns:1fr;gap:12px;}
-.pcard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;transition:all .25s;position:relative;overflow:hidden;}
-.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),rgba(45,212,191,.1));opacity:0;transition:opacity .3s;}
-.pcard:hover{border-color:rgba(45,212,191,.28);transform:translateY(-2px);}
-.pcard:hover::before{opacity:1;}
-.pem{font-size:20px;margin-bottom:10px;}
-.pn{font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px;}
-.pp{font-size:10px;color:var(--teal);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:7px;}
-.pd{font-size:13px;color:var(--muted);line-height:1.7;flex:1;margin-bottom:10px;}
-.pim{background:var(--teal-dim);border:1px solid rgba(45,212,191,.15);border-radius:6px;padding:7px 11px;font-size:11px;color:var(--teal);font-weight:600;margin-bottom:10px;}
-.plks{display:flex;gap:7px;flex-wrap:wrap;}
-.plk{font-size:12px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:6px;border:1px solid var(--border2);color:var(--muted);transition:all .2s;}
-.plk:hover{border-color:var(--teal);color:var(--teal);}
-.plk.live{background:var(--teal-dim);border-color:rgba(45,212,191,.3);color:var(--teal);}
+.pgrid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule2);border:1px solid var(--rule2);border-radius:6px;overflow:hidden;}
+.pcard{
+  background:var(--white);
+  padding:24px;display:flex;flex-direction:column;
+  transition:background .2s;position:relative;
+}
+.pcard:hover{background:var(--paper2);}
+.pcard-accent{
+  position:absolute;top:0;left:0;bottom:0;width:2px;
+  background:transparent;transition:background .2s;
+}
+.pcard:hover .pcard-accent{background:var(--gold);}
+.pn{
+  font-family:'Playfair Display',serif;
+  font-size:17px;font-weight:700;color:var(--ink);margin-bottom:3px;
+}
+.pp{
+  font-size:11px;color:var(--gold);font-weight:600;
+  letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px;
+}
+.pd{font-size:13px;color:var(--body);line-height:1.7;flex:1;margin-bottom:12px;}
+.pim{
+  background:var(--gold-dim);border:1px solid rgba(184,149,106,0.2);
+  border-radius:3px;padding:6px 11px;font-size:11.5px;
+  color:var(--gold);font-weight:500;margin-bottom:12px;
+  display:inline-block;
+}
+.plks{display:flex;gap:8px;flex-wrap:wrap;}
+.plk{
+  font-size:12px;font-weight:500;text-decoration:none;
+  padding:6px 13px;border-radius:3px;
+  border:1px solid var(--rule);color:var(--muted);
+  transition:all .2s;
+}
+.plk:hover{border-color:var(--gold);color:var(--ink);}
+.plk.live{
+  background:var(--gold-dim);border-color:rgba(184,149,106,0.3);
+  color:var(--gold);
+}
 
 /* CERTIFICATIONS */
-.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.cert-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px;transition:all .25s;position:relative;overflow:hidden;}
-.cert-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal);opacity:0;transition:opacity .25s;}
-.cert-card:hover{border-color:rgba(45,212,191,.3);transform:translateY(-2px);}
-.cert-card:hover::before{opacity:1;}
-.cert-badge-icon{font-size:26px;flex-shrink:0;width:44px;height:44px;background:var(--teal-dim);border:1px solid rgba(45,212,191,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;}
-.cert-body{flex:1;}
-.cert-name{font-size:13px;font-weight:700;color:var(--white);margin-bottom:2px;}
-.cert-code{font-size:12px;color:var(--teal);font-weight:600;margin-bottom:2px;}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule2);border:1px solid var(--rule2);border-radius:6px;overflow:hidden;}
+.cert-card{
+  background:var(--white);padding:20px;
+  display:flex;align-items:center;gap:14px;
+  transition:background .2s;position:relative;overflow:hidden;
+}
+.cert-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.cert-card:hover{background:var(--paper2);}
+.cert-card:hover::before{transform:scaleX(1);}
+.cert-badge-icon{
+  font-size:20px;flex-shrink:0;width:40px;height:40px;
+  background:var(--gold-dim);border:1px solid rgba(184,149,106,0.2);
+  border-radius:4px;display:flex;align-items:center;justify-content:center;
+}
+.cert-body{flex:1;min-width:0;}
+.cert-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:1px;}
+.cert-code{font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:1px;}
 .cert-issuer{font-size:11px;color:var(--muted);}
-.cert-tag{font-size:10px;font-weight:700;background:var(--teal-dim);border:1px solid rgba(45,212,191,.2);color:var(--teal);padding:3px 8px;border-radius:4px;white-space:nowrap;letter-spacing:.5px;text-transform:uppercase;}
+.cert-tag{
+  font-size:10px;font-weight:600;
+  background:var(--gold-dim);border:1px solid rgba(184,149,106,0.2);
+  color:var(--gold);padding:3px 8px;border-radius:3px;
+  white-space:nowrap;letter-spacing:0.5px;text-transform:uppercase;
+  flex-shrink:0;
+}
 
 /* AI CHAT */
-.ai-desc{color:var(--muted);font-size:14px;margin-bottom:20px;line-height:1.75;}
-.ai-qs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px;}
-.aiq{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--muted);cursor:pointer;transition:all .2s;text-align:left;font-family:inherit;display:flex;align-items:flex-start;gap:7px;line-height:1.4;}
-.aiqdot{width:16px;height:16px;border-radius:50%;background:var(--teal-dim);color:var(--teal);font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
-.aiq:hover,.aiq.active{background:var(--teal-dim);border-color:rgba(45,212,191,.3);color:var(--white);}
-.aiq.active .aiqdot{background:var(--teal);color:#07090F;}
-.chat-box{background:var(--bg3);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
-.ctop{background:rgba(45,212,191,.07);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:10px;}
-.cav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#0F766E);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#07090F;flex-shrink:0;}
-.cbn{font-size:13px;font-weight:700;color:var(--white);}
-.cbs{font-size:11px;color:var(--teal);display:flex;align-items:center;gap:4px;margin-top:2px;}
-.cbs::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--teal);animation:blink 2s infinite;}
-.cmsgs{padding:14px;height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
-.msg{display:flex;gap:7px;max-width:95%;}
+.ai-desc{
+  color:var(--body);font-size:14px;
+  margin-bottom:24px;line-height:1.8;max-width:600px;
+}
+.ai-layout{display:block;}
+.ai-qs{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--rule2);
+  border:1px solid var(--rule2);border-radius:6px;
+  overflow:hidden;margin-bottom:20px;
+}
+.aiq{
+  background:var(--white);
+  border:none;padding:12px 16px;font-size:12.5px;
+  color:var(--body);cursor:pointer;transition:all .2s;
+  text-align:left;font-family:'Inter',sans-serif;
+  display:flex;align-items:flex-start;gap:8px;line-height:1.45;
+}
+.aiqdot{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--gold-dim);color:var(--gold);
+  font-size:9px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.aiq:hover,.aiq.active{background:var(--gold-dim);color:var(--ink);}
+.aiq.active .aiqdot{background:var(--gold);color:var(--white);}
+.chat-box{
+  background:var(--white);border:1px solid var(--rule);
+  border-radius:6px;overflow:hidden;
+}
+.ctop{
+  background:var(--paper2);border-bottom:1px solid var(--rule);
+  padding:14px 18px;display:flex;align-items:center;gap:12px;
+}
+.cav{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--ink);display:flex;align-items:center;
+  justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:14px;font-weight:700;color:var(--gold);flex-shrink:0;
+}
+.cbn{font-size:13px;font-weight:600;color:var(--ink);}
+.cbs{
+  font-size:11px;color:var(--gold);
+  display:flex;align-items:center;gap:5px;margin-top:2px;
+}
+.cbs::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--gold);animation:pulse 3s infinite;
+}
+.cmsgs{padding:16px;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.msg{display:flex;gap:8px;max-width:96%;}
 .msg.user{flex-direction:row-reverse;align-self:flex-end;}
-.mbub{padding:10px 13px;border-radius:10px;font-size:13px;line-height:1.6;}
-.msg.bot .mbub{background:rgba(255,255,255,.05);border:1px solid rgba(45,212,191,.12);color:var(--text);border-radius:3px 10px 10px 10px;}
-.msg.user .mbub{background:var(--teal);color:#07090F;font-weight:600;border-radius:10px 3px 10px 10px;}
-.mic{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:11px;}
-.cqq{padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:6px;}
-.cq{font-size:11px;background:var(--teal-dim);border:1px solid rgba(45,212,191,.2);color:var(--teal);padding:5px 10px;border-radius:20px;cursor:pointer;transition:all .2s;font-family:inherit;font-weight:600;}
-.cq:hover{background:rgba(45,212,191,.18);}
-.cinrow{padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:8px;}
-.cinp{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:13px;outline:none;transition:border-color .2s;}
-.cinp:focus{border-color:var(--teal);}
+.mbub{
+  padding:11px 14px;border-radius:6px;
+  font-size:13px;line-height:1.65;
+}
+.msg.bot .mbub{
+  background:var(--paper);border:1px solid var(--rule);
+  color:var(--body);border-radius:3px 6px 6px 6px;
+}
+.msg.user .mbub{
+  background:var(--ink);color:#F0EDE8;
+  font-weight:500;border-radius:6px 3px 6px 6px;
+}
+.mic{
+  width:28px;height:28px;flex-shrink:0;border-radius:50%;
+  background:var(--paper2);border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+}
+.cqq{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:6px;}
+.cq{
+  font-size:11.5px;background:var(--gold-dim);
+  border:1px solid rgba(184,149,106,0.25);color:var(--gold);
+  padding:5px 11px;border-radius:3px;cursor:pointer;
+  transition:all .2s;font-family:'Inter',sans-serif;font-weight:500;
+}
+.cq:hover{background:rgba(184,149,106,0.2);}
+.cinrow{
+  padding:12px 16px;border-top:1px solid var(--rule);
+  display:flex;gap:8px;
+}
+.cinp{
+  flex:1;background:var(--paper);border:1px solid var(--rule);
+  border-radius:4px;padding:10px 13px;color:var(--ink);
+  font-family:'Inter',sans-serif;font-size:13px;outline:none;
+  transition:border-color .2s;
+}
+.cinp:focus{border-color:var(--gold);}
 .cinp::placeholder{color:var(--muted2);}
-.csend{background:var(--teal);color:#07090F;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;transition:background .2s;font-family:inherit;}
-.csend:hover{background:var(--teal2);}
-.csend:disabled{opacity:.5;cursor:not-allowed;}
+.csend{
+  background:var(--ink);color:var(--paper);border:none;
+  padding:10px 16px;border-radius:4px;cursor:pointer;
+  font-weight:600;font-size:12.5px;transition:background .2s;
+  font-family:'Inter',sans-serif;letter-spacing:0.2px;
+}
+.csend:hover{background:var(--ink2);}
+.csend:disabled{opacity:.45;cursor:not-allowed;}
 .tdots{display:flex;gap:4px;align-items:center;}
-.tdots span{width:5px;height:5px;border-radius:50%;background:var(--teal);animation:tdot 1.2s infinite;}
+.tdots span{
+  width:5px;height:5px;border-radius:50%;background:var(--gold);
+  animation:tdot 1.2s infinite;
+}
 .tdots span:nth-child(2){animation-delay:.2s;}
 .tdots span:nth-child(3){animation-delay:.4s;}
 @keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.3;}30%{transform:translateY(-5px);opacity:1;}}
 
-/* 90 DAY PLAN */
-.ptabs{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap;}
-.ptab{padding:9px 16px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;}
-.ptab.active{background:var(--teal-dim);border-color:rgba(45,212,191,.35);color:var(--teal);}
+/* 90-DAY PLAN */
+.ptabs{display:flex;gap:0;margin-bottom:28px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;width:fit-content;}
+.ptab{
+  padding:10px 22px;background:var(--white);
+  color:var(--muted);font-size:12px;font-weight:500;
+  cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;
+  border:none;border-right:1px solid var(--rule);
+  letter-spacing:0.2px;
+}
+.ptab:last-child{border-right:none;}
+.ptab.active{background:var(--ink);color:var(--paper);}
 .ppanel{display:none;}
-.ppanel.active{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.pi{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;}
-.piico{font-size:18px;margin-bottom:7px;}
-.pit{font-size:12px;font-weight:700;color:var(--white);margin-bottom:4px;}
-.pid{font-size:11px;color:var(--muted);line-height:1.6;}
+.ppanel.active{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule2);border:1px solid var(--rule2);border-radius:6px;overflow:hidden;}
+.pi{background:var(--white);padding:20px;}
+.piico{font-size:20px;margin-bottom:8px;}
+.pit{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.pid{font-size:12.5px;color:var(--body);line-height:1.65;}
 
 /* ACHIEVEMENTS */
-.agrid{display:grid;grid-template-columns:1fr;gap:10px;}
-.acard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:flex-start;gap:12px;transition:all .2s;}
-.acard:hover{border-color:rgba(45,212,191,.2);}
-.aic{width:40px;height:40px;border-radius:10px;background:var(--teal-dim);border:1px solid rgba(45,212,191,.18);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
-.at{font-size:13px;font-weight:700;color:var(--white);margin-bottom:3px;}
-.ad{font-size:12px;color:var(--muted);line-height:1.5;}
+.agrid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule2);border:1px solid var(--rule2);border-radius:6px;overflow:hidden;}
+.acard{
+  background:var(--white);padding:20px 24px;
+  display:flex;align-items:flex-start;gap:14px;
+  transition:background .2s;
+}
+.acard:hover{background:var(--paper2);}
+.aic{
+  width:42px;height:42px;border-radius:4px;
+  background:var(--gold-dim);border:1px solid rgba(184,149,106,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.at{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.ad{font-size:12.5px;color:var(--body);line-height:1.6;}
 
 /* CONTACT */
-.ccards{display:flex;flex-direction:column;gap:10px;}
-.ccard{display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--muted);transition:all .2s;}
-.ccard:hover{border-color:rgba(45,212,191,.3);color:var(--white);}
-.ccico{font-size:17px;flex-shrink:0;}
-.cclbl{font-size:10px;color:var(--muted2);text-transform:uppercase;letter-spacing:.6px;font-weight:700;}
-.ccval{font-size:13px;color:var(--white);margin-top:2px;}
-.cbtns{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+section.dark .ccards{display:flex;flex-direction:column;gap:1px;}
+.ccard{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,0.04);border:none;
+  padding:16px 20px;text-decoration:none;color:rgba(240,237,232,0.6);
+  transition:all .2s;
+}
+.ccard:hover{background:rgba(255,255,255,0.07);color:#F0EDE8;}
+.ccico{font-size:18px;flex-shrink:0;width:20px;}
+.cclbl{
+  font-size:10px;color:rgba(255,255,255,0.3);
+  text-transform:uppercase;letter-spacing:1px;font-weight:500;
+}
+.ccval{font-size:13.5px;color:#F0EDE8;margin-top:2px;}
+.cbtns{display:flex;flex-direction:column;gap:10px;margin-top:28px;}
+.btn-p-dark{
+  background:var(--gold);color:var(--ink);
+  padding:14px 28px;border-radius:4px;border:none;
+  font-weight:600;font-size:13px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:all .2s;font-family:'Inter',sans-serif;
+  text-decoration:none;
+}
+.btn-p-dark:hover{background:var(--gold2);}
+.btn-g-dark{
+  background:transparent;color:#F0EDE8;
+  padding:14px 28px;border-radius:4px;
+  border:1px solid rgba(255,255,255,0.2);
+  font-weight:400;font-size:13px;
+  text-decoration:none;display:inline-flex;
+  align-items:center;gap:9px;transition:all .2s;
+}
+.btn-g-dark:hover{border-color:var(--gold);color:var(--gold);}
 
-/* TAKEAWAY */
-#takeaway{background:var(--bg2);text-align:center;border-top:1px solid var(--border);}
-#takeaway h2{margin-bottom:14px;}
-.tsub{font-size:14px;color:var(--muted);max-width:520px;margin:0 auto 24px;line-height:1.8;}
-.tchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;}
-.tchip{background:var(--bg3);border:1px solid var(--border2);border-radius:100px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--white);display:flex;align-items:center;gap:6px;transition:all .2s;}
-.tchip:hover{background:var(--teal-dim);border-color:rgba(45,212,191,.35);color:var(--teal);}
+/* TAKEAWAY / CLOSING */
+#takeaway{
+  background:var(--paper2);
+  border-top:1px solid var(--rule2);
+  text-align:center;
+}
+#takeaway h2{color:var(--ink);}
+.tsub{
+  font-size:14.5px;color:var(--body);
+  max-width:560px;margin:0 auto 32px;
+  line-height:1.85;font-style:italic;
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+}
+.tchips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin-bottom:36px;
+}
+.tchip{
+  background:var(--white);border:1px solid var(--rule);
+  border-radius:3px;padding:9px 18px;
+  font-size:12.5px;font-weight:500;color:var(--body);
+  display:flex;align-items:center;gap:8px;transition:all .2s;
+}
+.tchip:hover{background:var(--gold-dim);border-color:rgba(184,149,106,0.35);color:var(--ink);}
 .fbtns{display:flex;flex-direction:column;gap:10px;align-items:center;}
 
 /* FOOTER */
-footer{background:var(--bg);border-top:1px solid var(--border);padding:20px;text-align:center;}
-.fn{font-size:15px;font-weight:800;color:var(--white);margin-bottom:4px;}
-.fn em{font-style:normal;color:var(--teal);}
-.fc{font-size:11px;color:var(--muted2);}
+footer{
+  background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);
+  padding:24px 28px;
+  display:flex;flex-direction:column;gap:4px;
+  align-items:center;text-align:center;
+}
+.fn{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:700;color:#F0EDE8;
+  margin-bottom:4px;
+}
+.fn em{font-style:normal;color:var(--gold);}
+.fc{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.3px;}
 
 /* DESKTOP */
 @media(min-width:768px){
-  nav{padding:0 48px;}
+  nav{padding:0 56px;}
   .hbg{display:none !important;}
   .nav-links{display:flex !important;}
-  .about-counters{grid-template-columns:repeat(6,1fr);}
-  .ac{border-bottom:none;}
-  .ac:nth-child(3){border-right:1px solid var(--border);}
-  .ac:nth-child(6){border-right:none;}
-  #hero{padding:120px 48px 80px;text-align:left;}
-  .hero-inner{max-width:760px;margin:0;}
+  .hero-meta{display:flex !important;}
+  #hero{padding:130px 56px 100px;}
   .hbtns{flex-direction:row;flex-wrap:wrap;}
   .btn-p,.btn-g{width:auto;}
-  .btn-row{width:auto;}
-  section{padding:88px 48px;}
-
+  section{padding:96px 56px;}
+  .about-counters{grid-template-columns:repeat(6,1fr);}
+  .ac{border-bottom:none;}
+  .ac:nth-child(3){border-right:1px solid var(--rule);}
+  .ac:nth-child(6){border-right:none;}
   .pgrid{grid-template-columns:repeat(3,1fr);}
   .cert-grid{grid-template-columns:repeat(4,1fr);}
   .agrid{grid-template-columns:repeat(2,1fr);}
   .ai-qs{grid-template-columns:1fr;}
-  .ai-layout{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start;}
-  .ai-qs{margin-bottom:0;}
-  .ccards{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .ai-layout{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;}
+  .ai-qs{margin-bottom:0;height:fit-content;}
+  section.dark .ccards{display:grid;grid-template-columns:1fr 1fr;gap:1px;}
   .cbtns{flex-direction:row;}
-  footer{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:20px 48px;}
+  footer{flex-direction:row;justify-content:space-between;text-align:left;padding:24px 56px;}
   .fbtns{flex-direction:row;justify-content:center;}
-  .tchip{padding:10px 20px;}
+  .tchip{padding:10px 22px;}
 }
 </style>
 </head>
@@ -260,7 +663,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:20px;text
     <a onclick="goTo('plan')">90-Day Plan</a>
     <a onclick="goTo('achievements')">Achievements</a>
     <a onclick="goTo('contact')">Contact</a>
-    <button class="nav-ai" onclick="goTo('ai')">Talk to My AI</button>
+    <button class="nav-cta" onclick="goTo('ai')">Talk to My AI</button>
   </div>
   <button class="hbg" id="hbg" onclick="toggleMenu()">
     <span></span><span></span><span></span>
@@ -281,211 +684,167 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:20px;text
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hglow"></div>
-  <div class="hgrid"></div>
+  <div class="hero-ruled-bg"></div>
   <div class="hero-inner">
-    <div class="badge"><span class="bdot"></span>Open to Senior Roles &nbsp;&#183;&nbsp; Bengaluru, India</div>
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <div class="hero-eyebrow-text">Program Manager · GenAI Consultant · Product Builder</div>
+      <div class="hero-status"><span class="status-dot"></span>Open to Senior Roles · Bengaluru</div>
+    </div>
     <div class="hname">Prasanna <em>R</em></div>
-    <div class="hhl">Program Manager &nbsp;|&nbsp; GenAI Consultant &nbsp;|&nbsp; Product Builder</div>
-    <div class="htag">Transforming Enterprise Challenges into Scalable Outcomes</div>
-    <p class="hsub">12+ Years Driving Program Management, Enterprise Transformation, Automation, GenAI Adoption and Innovation across global clients and industries.</p>
-
+    <div class="h-divider"></div>
+    <div class="htag">Transforming enterprise challenges into scalable outcomes</div>
+    <p class="hsub">12+ years driving programme management, enterprise transformation, automation, GenAI adoption, and innovation across global clients and industries.</p>
     <div class="hbtns">
-      <button class="btn-p" onclick="goTo('ai')">&#9998; Talk To My AI Assistant</button>
-      <button class="btn-g" onclick="goTo('projects')">&#128188; Explore My Work</button>
-      <a class="hero-tag-pill" href="https://www.linkedin.com/in/prasanna-r-7608683b" target="_blank" rel="noopener" style="background:transparent;">&#128279; LinkedIn</a>
-      <a class="hero-tag-pill" href="https://github.com/PrasannaRamalingam" target="_blank" rel="noopener" style="background:transparent;">&#128025; GitHub</a>
+      <button class="btn-p" onclick="goTo('ai')">Talk to My AI Assistant</button>
+      <button class="btn-g" onclick="goTo('projects')">Explore My Work</button>
+    </div>
+    <div class="hero-links">
+      <a class="hero-link" href="https://www.linkedin.com/in/prasanna-r-7608683b" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="hero-link" href="https://github.com/PrasannaRamalingam" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="hero-link" href="mailto:rprasannaeee@gmail.com">Email ↗</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-stat">
+      <div class="meta-num">$6M+</div>
+      <div class="meta-lbl">Business Value</div>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-stat">
+      <div class="meta-num">25K+</div>
+      <div class="meta-lbl">Hours Saved / yr</div>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-stat">
+      <div class="meta-num">12+</div>
+      <div class="meta-lbl">Years Led</div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about" class="alt">
-  <div class="eye">// who I am</div>
-  <h2>About <em>Prasanna</em></h2>
-  <p class="about-p">Prasanna is a <strong>Program Management and Automation Transformation Leader</strong> with 12+ years of experience across enterprise delivery, GenAI enablement, stakeholder management, innovation coaching, operational excellence, and large-scale deployments.</p>
-  <p class="about-p">He has successfully led <strong>GenAI adoption initiatives</strong>, automation programs, autonomous driving projects for BMW &amp; Audi, enterprise transformation efforts, and social impact initiatives.</p>
-  <p class="about-p">His unique blend of <strong>technical depth, program leadership, and product thinking</strong> makes him an exceptional candidate for senior delivery, transformation, and consulting roles.</p>
-  <div class="chips" id="skillChips">
-    <span class="chip">Program Management</span><span class="chip">Project Management</span><span class="chip">Deployment Lead</span><span class="chip">Stakeholder Management</span><span class="chip">People Management</span><span class="chip">GenAI</span><span class="chip">Agentic AI</span><span class="chip">Automation Consultant</span><span class="chip">Prompt Engineering</span><span class="chip">Software Engineering</span><span class="chip">SDLC / TDLC</span><span class="chip">Agile</span><span class="chip">SAFe</span><span class="chip">ITIL</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Product Management</span><span class="chip">Innovation</span><span class="chip">Delivery Governance</span>
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye">Profile</div></div>
+    <h2>About <em>Prasanna</em></h2>
+    <p class="about-p">Prasanna is a <strong>Programme Management and Automation Transformation Leader</strong> with 12+ years of experience across enterprise delivery, GenAI enablement, stakeholder management, innovation coaching, operational excellence, and large-scale deployments.</p>
+    <p class="about-p">He has successfully led <strong>GenAI adoption initiatives</strong>, automation programmes, autonomous driving projects for BMW &amp; Audi, enterprise transformation efforts, and social impact initiatives.</p>
+    <p class="about-p">His unique blend of <strong>technical depth, programme leadership, and product thinking</strong> makes him an exceptional candidate for senior delivery, transformation, and consulting roles.</p>
+    <div class="chips" id="skillChips">
+      <span class="chip">Programme Management</span><span class="chip">Project Management</span><span class="chip">Deployment Lead</span><span class="chip">Stakeholder Management</span><span class="chip">People Management</span><span class="chip">GenAI</span><span class="chip">Agentic AI</span><span class="chip">Automation Consultant</span><span class="chip">Prompt Engineering</span><span class="chip">Software Engineering</span><span class="chip">SDLC / TDLC</span><span class="chip">Agile</span><span class="chip">SAFe</span><span class="chip">ITIL</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Product Management</span><span class="chip">Innovation</span><span class="chip">Delivery Governance</span>
+    </div>
+    <div class="about-counters">
+      <div class="ac"><div class="acnum" id="ac0">0</div><div class="aclbl">Years Experience</div></div>
+      <div class="ac"><div class="acnum" id="ac1">0</div><div class="aclbl">Business Value</div></div>
+      <div class="ac"><div class="acnum" id="ac2">0</div><div class="aclbl">Hours Saved / Year</div></div>
+      <div class="ac"><div class="acnum" id="ac3">0</div><div class="aclbl">Users Impacted</div></div>
+      <div class="ac"><div class="acnum" id="ac4">0</div><div class="aclbl">Team Members Led</div></div>
+      <div class="ac"><div class="acnum" id="ac5">0</div><div class="aclbl">Automation Savings</div></div>
+    </div>
   </div>
-
-  <div class="about-counters">
-    <div class="ac"><div class="acnum" id="ac0">0</div><div class="aclbl">Years Experience</div></div>
-    <div class="ac"><div class="acnum" id="ac1">0</div><div class="aclbl">Business Value</div></div>
-    <div class="ac"><div class="acnum" id="ac2">0</div><div class="aclbl">Hours Saved / Year</div></div>
-    <div class="ac"><div class="acnum" id="ac3">0</div><div class="aclbl">Users Impacted</div></div>
-    <div class="ac"><div class="acnum" id="ac4">0</div><div class="aclbl">Team Members Led</div></div>
-    <div class="ac"><div class="acnum" id="ac5">0</div><div class="aclbl">Automation Savings</div></div>
-  </div>
-
 </section>
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="eye">// career</div>
-  <h2>Where I've <em>Led</em></h2>
-  <div class="ecard">
-    <div class="eco">Accenture Solutions</div>
-    <div class="erole">Application Development Associate Manager &nbsp;&#183;&nbsp; Automation Architect &amp; GenAI Coach</div>
-    <div class="eperiod">Aug 2021 &mdash; Present</div>
-    <ul class="ebl">
-      <li>Led enterprise-wide deployment of <strong>GenWizard</strong> (GenAI &amp; Agentic AI platform) &mdash; full lifecycle from solution design to go-live and hypercare across multi-client environments</li>
-      <li>Drove GenAI and automation adoption delivering <strong>$6M+ in business value</strong> and eliminating 25,000+ hours of manual effort annually</li>
-      <li>Defined automation roadmaps driving <strong>25&ndash;40% process efficiency improvements</strong>; Innovation Framework adopted by 300+ users</li>
-      <li>Built and led a <strong>25-member automation analytics team</strong>, improving root-cause resolution time by 40%</li>
-      <li>Designed enterprise tracking platform for 1,000+ users &mdash; 20K+ hrs/yr saved, 35% accuracy improvement</li>
-      <li>Trusted GenAI SME and strategic advisor to delivery leadership on OPERA scoring and automation maturity</li>
-      <li>Head of CSR CC Team; <strong>ACE Award winner 2024</strong> &mdash; driving regional engagement and NGO partnerships</li>
-    </ul>
-    <div class="etags"><span class="etag">GenAI</span><span class="etag">Agentic AI</span><span class="etag">GenWizard</span><span class="etag">Program Management</span><span class="etag">SAFe Agile</span><span class="etag">Automation Architecture</span></div>
-  </div>
-  <div class="ecard">
-    <div class="eco">HERE Technologies</div>
-    <div class="erole">Project Lead &nbsp;&#183;&nbsp; Autonomous Driving (NA &amp; EU Markets)</div>
-    <div class="eperiod">Jul 2017 &mdash; Jul 2021</div>
-    <ul class="ebl">
-      <li>Led AI &amp; ML-based <strong>Autonomous Driving</strong> project for <strong>BMW and Audi</strong> across NA and EU markets &mdash; team of 20+</li>
-      <li>Led high-impact engineering projects (Lane Model, Localization) &mdash; enhancing serviceability and operational efficiency</li>
-      <li>Applied Agile, Scrum, and Waterfall methodologies for on-time, on-budget delivery</li>
-      <li>Trusted client advisor &mdash; managing expectations, resolving escalations, ensuring delivery excellence</li>
-    </ul>
-    <div class="etags"><span class="etag">Autonomous Driving</span><span class="etag">AI/ML</span><span class="etag">BMW &amp; Audi</span><span class="etag">Team Leadership</span><span class="etag">Agile/Scrum</span></div>
-  </div>
-  <button class="xbtn" onclick="var e=this.nextElementSibling;e.classList.toggle('open');this.textContent=e.classList.contains('open')?'&#9650; Hide Earlier Career':'&#9660; View Earlier Career'">&#9660; View Earlier Career</button>
-  <div class="early">
-    <div class="ei"><div class="eico">Gandhi Automations Private Limited</div><div class="eirl">Project Manager &mdash; Industrial Automation</div><div class="eipr">Jul 2014 &ndash; Jun 2017</div></div>
-    <div class="ei"><div class="eico">Ceasefire Industries Limited, Mumbai</div><div class="eirl">Project Manager &mdash; Industrial Projects</div><div class="eipr">Apr 2010 &ndash; Jun 2014</div></div>
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye">Career</div></div>
+    <h2>Where I've <em>Led</em></h2>
+    <div class="ecard">
+      <div class="eco">Accenture Solutions</div>
+      <div class="erole">Application Development Associate Manager &nbsp;·&nbsp; Automation Architect &amp; GenAI Coach</div>
+      <div class="eperiod">Aug 2021 — Present</div>
+      <ul class="ebl">
+        <li>Led enterprise-wide deployment of <strong>GenWizard</strong> (GenAI &amp; Agentic AI platform) — full lifecycle from solution design to go-live and hypercare across multi-client environments</li>
+        <li>Drove GenAI and automation adoption delivering <strong>$6M+ in business value</strong> and eliminating 25,000+ hours of manual effort annually</li>
+        <li>Defined automation roadmaps driving <strong>25–40% process efficiency improvements</strong>; Innovation Framework adopted by 300+ users</li>
+        <li>Built and led a <strong>25-member automation analytics team</strong>, improving root-cause resolution time by 40%</li>
+        <li>Designed enterprise tracking platform for 1,000+ users — 20K+ hrs/yr saved, 35% accuracy improvement</li>
+        <li>Trusted GenAI SME and strategic advisor to delivery leadership on OPERA scoring and automation maturity</li>
+        <li>Head of CSR CC Team; <strong>ACE Award winner 2024</strong> — driving regional engagement and NGO partnerships</li>
+      </ul>
+      <div class="etags"><span class="etag">GenAI</span><span class="etag">Agentic AI</span><span class="etag">GenWizard</span><span class="etag">Programme Management</span><span class="etag">SAFe Agile</span><span class="etag">Automation Architecture</span></div>
+    </div>
+    <div class="ecard">
+      <div class="eco">HERE Technologies</div>
+      <div class="erole">Project Lead &nbsp;·&nbsp; Autonomous Driving (NA &amp; EU Markets)</div>
+      <div class="eperiod">Jul 2017 — Jul 2021</div>
+      <ul class="ebl">
+        <li>Led AI &amp; ML-based <strong>Autonomous Driving</strong> project for <strong>BMW and Audi</strong> across NA and EU markets — team of 20+</li>
+        <li>Led high-impact engineering projects (Lane Model, Localization) — enhancing serviceability and operational efficiency</li>
+        <li>Applied Agile, Scrum, and Waterfall methodologies for on-time, on-budget delivery</li>
+        <li>Trusted client advisor — managing expectations, resolving escalations, ensuring delivery excellence</li>
+      </ul>
+      <div class="etags"><span class="etag">Autonomous Driving</span><span class="etag">AI/ML</span><span class="etag">BMW &amp; Audi</span><span class="etag">Team Leadership</span><span class="etag">Agile/Scrum</span></div>
+    </div>
+    <button class="xbtn" onclick="var e=this.nextElementSibling;e.classList.toggle('open');this.textContent=e.classList.contains('open')?'▲ Hide Earlier Career':'▼ View Earlier Career'">▼ View Earlier Career</button>
+    <div class="early">
+      <div class="ei"><div class="eico">Gandhi Automations Private Limited</div><div class="eirl">Project Manager — Industrial Automation</div><div class="eipr">Jul 2014 – Jun 2017</div></div>
+      <div class="ei"><div class="eico">Ceasefire Industries Limited, Mumbai</div><div class="eirl">Project Manager — Industrial Projects</div><div class="eipr">Apr 2010 – Jun 2014</div></div>
+    </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section id="projects" class="alt">
-  <div class="eye">// innovation portfolio</div>
-  <h2>What I've <em>Built</em></h2>
-  <div class="pgrid">
-    <div class="pcard"><div class="pem">&#128205;</div><div class="pn">SLA Breach Predictor</div><div class="pp">SLA risks only visible after breach</div><div class="pd">Predicts SLA risks before they breach using AI-driven pattern analysis on operational data &mdash; enabling proactive intervention and reducing costly penalties.</div><div class="pim">&#9889; Proactive SLA management at enterprise scale</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/SLA-Breach-Predictor" target="_blank" rel="noopener">&#128025; GitHub</a><a class="plk live" href="https://prasannaramalingam.github.io/SLA-Breach-Predictor/" target="_blank" rel="noopener">&#127760; Live Demo</a></div></div>
-    <div class="pcard"><div class="pem">&#128221;</div><div class="pn">Runbook Generator</div><div class="pp">Manual runbook creation is slow</div><div class="pd">Automatically generates operational runbooks using AI &mdash; eliminating hours of manual documentation while ensuring consistency across incidents.</div><div class="pim">&#9889; Runbook creation from hours to minutes</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/Runbook-Generator" target="_blank" rel="noopener">&#128025; GitHub</a><a class="plk live" href="https://prasannaramalingam.github.io/Runbook-Generator/" target="_blank" rel="noopener">&#127760; Live Demo</a></div></div>
-    <div class="pcard"><div class="pem">&#129504;</div><div class="pn">OpsDNA</div><div class="pp">Operational intelligence in silos</div><div class="pd">Operational Intelligence Platform that unifies operational data and surfaces insights for smarter decisions across enterprise delivery teams.</div><div class="pim">&#9889; Live and deployable operational intelligence</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/OpsDNA" target="_blank" rel="noopener">&#128025; GitHub</a><a class="plk live" href="https://prasannaramalingam.github.io/OpsDNA/" target="_blank" rel="noopener">&#127760; Live Demo</a></div></div>
-    <div class="pcard"><div class="pem">&#127798;</div><div class="pn">Karigari</div><div class="pp">NGOs &amp; artisans lack digital presence</div><div class="pd">Social impact marketplace enabling NGOs and artisans to create digital storefronts &mdash; bridging traditional craftsmanship with modern e-commerce.</div><div class="pim">&#9889; Social impact through digital empowerment</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/karigari" target="_blank" rel="noopener">&#128025; GitHub</a><a class="plk live" href="https://karigari-azure.vercel.app/" target="_blank" rel="noopener">&#127760; Live App</a></div></div>
-    <div class="pcard"><div class="pem">&#128269;</div><div class="pn">Cluely AI</div><div class="pp">Making discovery intelligent</div><div class="pd">AI-powered clue discovery game combining intelligent hint generation with interactive gameplay &mdash; built on React with AI backend.</div><div class="pim">&#9889; AI-powered interactive experience</div><div class="plks"><a class="plk live" href="https://cluelyy.lovable.app/" target="_blank" rel="noopener">&#127760; Live App</a></div></div>
-    <div class="pcard"><div class="pem">&#129380;</div><div class="pn">NutriLens AI</div><div class="pp">Nutrition tracking for Indian foods</div><div class="pd">AI-powered nutrition intelligence for Indian foods &mdash; scan meals, get accurate nutrition data, and receive personalised health insights.</div><div class="pim">&#9889; Making nutrition science accessible</div><div class="plks"><a class="plk live" href="https://nutrilenss-ai.lovable.app/" target="_blank" rel="noopener">&#127760; Live App</a></div></div>
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye">Innovation Portfolio</div></div>
+    <h2>What I've <em>Built</em></h2>
+    <div class="pgrid">
+      <div class="pcard"><div class="pcard-accent"></div><div class="pn">SLA Breach Predictor</div><div class="pp">SLA risks only visible after breach</div><div class="pd">Predicts SLA risks before they breach using AI-driven pattern analysis on operational data — enabling proactive intervention and reducing costly penalties.</div><div class="pim">Proactive SLA management at enterprise scale</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/SLA-Breach-Predictor" target="_blank" rel="noopener">GitHub ↗</a><a class="plk live" href="https://prasannaramalingam.github.io/SLA-Breach-Predictor/" target="_blank" rel="noopener">Live Demo ↗</a></div></div>
+      <div class="pcard"><div class="pcard-accent"></div><div class="pn">Runbook Generator</div><div class="pp">Manual runbook creation is slow</div><div class="pd">Automatically generates operational runbooks using AI — eliminating hours of manual documentation while ensuring consistency across incidents.</div><div class="pim">Runbook creation from hours to minutes</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/Runbook-Generator" target="_blank" rel="noopener">GitHub ↗</a><a class="plk live" href="https://prasannaramalingam.github.io/Runbook-Generator/" target="_blank" rel="noopener">Live Demo ↗</a></div></div>
+      <div class="pcard"><div class="pcard-accent"></div><div class="pn">OpsDNA</div><div class="pp">Operational intelligence in silos</div><div class="pd">Operational Intelligence Platform that unifies operational data and surfaces insights for smarter decisions across enterprise delivery teams.</div><div class="pim">Live and deployable operational intelligence</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/OpsDNA" target="_blank" rel="noopener">GitHub ↗</a><a class="plk live" href="https://prasannaramalingam.github.io/OpsDNA/" target="_blank" rel="noopener">Live Demo ↗</a></div></div>
+      <div class="pcard"><div class="pcard-accent"></div><div class="pn">Karigari</div><div class="pp">NGOs &amp; artisans lack digital presence</div><div class="pd">Social impact marketplace enabling NGOs and artisans to create digital storefronts — bridging traditional craftsmanship with modern e-commerce.</div><div class="pim">Social impact through digital empowerment</div><div class="plks"><a class="plk" href="https://github.com/PrasannaRamalingam/karigari" target="_blank" rel="noopener">GitHub ↗</a><a class="plk live" href="https://karigari-azure.vercel.app/" target="_blank" rel="noopener">Live App ↗</a></div></div>
+      <div class="pcard"><div class="pcard-accent"></div><div class="pn">Cluely AI</div><div class="pp">Making discovery intelligent</div><div class="pd">AI-powered clue discovery game combining intelligent hint generation with interactive gameplay — built on React with AI backend.</div><div class="pim">AI-powered interactive experience</div><div class="plks"><a class="plk live" href="https://cluelyy.lovable.app/" target="_blank" rel="noopener">Live App ↗</a></div></div>
+      <div class="pcard"><div class="pcard-accent"></div><div class="pn">NutriLens AI</div><div class="pp">Nutrition tracking for Indian foods</div><div class="pd">AI-powered nutrition intelligence for Indian foods — scan meals, get accurate nutrition data, and receive personalised health insights.</div><div class="pim">Making nutrition science accessible</div><div class="plks"><a class="plk live" href="https://nutrilenss-ai.lovable.app/" target="_blank" rel="noopener">Live App ↗</a></div></div>
+    </div>
   </div>
 </section>
 
-<!-- WHY HIRE -->
+<!-- CERTIFICATIONS -->
 <section id="certifications">
-  <div class="eye">// credentials</div>
-  <h2>Certifications &amp; <em>Credentials</em></h2>
-  <div class="cert-grid">
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#9729;</div>
-      <div class="cert-body">
-        <div class="cert-name">Microsoft Azure Fundamentals</div>
-        <div class="cert-code">AZ-900</div>
-        <div class="cert-issuer">Microsoft</div>
-      </div>
-      <div class="cert-tag">Cloud</div>
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye">Credentials</div></div>
+    <h2>Certifications &amp; <em>Credentials</em></h2>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-badge-icon">☁️</div><div class="cert-body"><div class="cert-name">Microsoft Azure Fundamentals</div><div class="cert-code">AZ-900</div><div class="cert-issuer">Microsoft</div></div><div class="cert-tag">Cloud</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">☁</div><div class="cert-body"><div class="cert-name">AWS Solutions Architect</div><div class="cert-code">AWS SAA-C02</div><div class="cert-issuer">Amazon Web Services</div></div><div class="cert-tag">Cloud</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">⚙</div><div class="cert-body"><div class="cert-name">SAFe Agilist</div><div class="cert-code">SA 6.0</div><div class="cert-issuer">Scaled Agile Inc.</div></div><div class="cert-tag">Agile</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">🔄</div><div class="cert-body"><div class="cert-name">Certified Scrum Master</div><div class="cert-code">CSM</div><div class="cert-issuer">Scrum Alliance</div></div><div class="cert-tag">Agile</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">📋</div><div class="cert-body"><div class="cert-name">IT Service Management</div><div class="cert-code">ITIL v4</div><div class="cert-issuer">Axelos / PeopleCert</div></div><div class="cert-tag">ITSM</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">🤖</div><div class="cert-body"><div class="cert-name">RPA Professional</div><div class="cert-code">AA — Automation Anywhere</div><div class="cert-issuer">Automation Anywhere</div></div><div class="cert-tag">Automation</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">📈</div><div class="cert-body"><div class="cert-name">Lean Practitioner &amp; Guide</div><div class="cert-code">Lean Six Sigma</div><div class="cert-issuer">Lean Management</div></div><div class="cert-tag">Process</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">🎓</div><div class="cert-body"><div class="cert-name">MBA — Project Management</div><div class="cert-code">International MBA</div><div class="cert-issuer">UBI Brussels, Belgium</div></div><div class="cert-tag">Education</div></div>
     </div>
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#9728;</div>
-      <div class="cert-body">
-        <div class="cert-name">AWS Solutions Architect</div>
-        <div class="cert-code">AWS SAA-C02</div>
-        <div class="cert-issuer">Amazon Web Services</div>
-      </div>
-      <div class="cert-tag">Cloud</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#9881;</div>
-      <div class="cert-body">
-        <div class="cert-name">SAFe Agilist</div>
-        <div class="cert-code">SA 6.0</div>
-        <div class="cert-issuer">Scaled Agile Inc.</div>
-      </div>
-      <div class="cert-tag">Agile</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#128260;</div>
-      <div class="cert-body">
-        <div class="cert-name">Certified Scrum Master</div>
-        <div class="cert-code">CSM</div>
-        <div class="cert-issuer">Scrum Alliance</div>
-      </div>
-      <div class="cert-tag">Agile</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#128203;</div>
-      <div class="cert-body">
-        <div class="cert-name">IT Service Management</div>
-        <div class="cert-code">ITIL v4</div>
-        <div class="cert-issuer">Axelos / PeopleCert</div>
-      </div>
-      <div class="cert-tag">ITSM</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#129302;</div>
-      <div class="cert-body">
-        <div class="cert-name">RPA Professional</div>
-        <div class="cert-code">AA — Automation Anywhere</div>
-        <div class="cert-issuer">Automation Anywhere</div>
-      </div>
-      <div class="cert-tag">Automation</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#128200;</div>
-      <div class="cert-body">
-        <div class="cert-name">Lean Practitioner &amp; Guide</div>
-        <div class="cert-code">Lean Six Sigma</div>
-        <div class="cert-issuer">Lean Management</div>
-      </div>
-      <div class="cert-tag">Process</div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-badge-icon">&#127891;</div>
-      <div class="cert-body">
-        <div class="cert-name">MBA — Project Management</div>
-        <div class="cert-code">International MBA</div>
-        <div class="cert-issuer">UBI Brussels, Belgium</div>
-      </div>
-      <div class="cert-tag">Education</div>
-    </div>
-
   </div>
 </section>
 
 <!-- AI CHAT -->
 <section id="ai" class="alt">
-  <div class="eye">// recruiter assistant</div>
-  <h2>PrasannaBot <em>&mdash; Ask Me Anything</em></h2>
-  <p class="ai-desc">Ask anything about Prasanna's background, skills, experience, or fit for a role. Answers appear right here &mdash; no redirects.</p>
-  <div class="ai-layout">
-    <div class="ai-qs" id="aiSidebar"></div>
-    <div class="chat-box">
-      <div class="ctop">
-        <div class="cav">PR</div>
-        <div><div class="cbn">PrasannaBot &mdash; AI Recruiter Assistant</div><div class="cbs">Online &amp; ready to answer</div></div>
-      </div>
-      <div class="cmsgs" id="chatMsgs">
-        <div class="msg bot"><div class="mic">&#129302;</div><div class="mbub">Hi! I'm PrasannaBot. I know Prasanna's full career &mdash; 12 years of program management and GenAI leadership. Click any question on the left or type your own below!</div></div>
-      </div>
-      <div class="cqq">
-        <button class="cq" onclick="qSend(this)">Key achievements?</button>
-        <button class="cq" onclick="qSend(this)">Fit for a PM role?</button>
-        <button class="cq" onclick="qSend(this)">GenAI experience?</button>
-        <button class="cq" onclick="qSend(this)">Tools he uses?</button>
-      </div>
-      <div class="cinrow">
-        <input class="cinp" id="chatInput" type="text" placeholder="Ask about experience, skills, or fit for a role..." onkeydown="if(event.key==='Enter')sendMsg()"/>
-        <button class="csend" id="sendBtn" onclick="sendMsg()">Send &#8593;</button>
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye">Recruiter Assistant</div></div>
+    <h2>PrasannaBot — <em>Ask Me Anything</em></h2>
+    <p class="ai-desc">Ask anything about Prasanna's background, skills, experience, or fit for a role. Answers appear right here — no redirects.</p>
+    <div class="ai-layout">
+      <div class="ai-qs" id="aiSidebar"></div>
+      <div class="chat-box">
+        <div class="ctop">
+          <div class="cav">PR</div>
+          <div><div class="cbn">PrasannaBot — AI Recruiter Assistant</div><div class="cbs">Online &amp; ready to answer</div></div>
+        </div>
+        <div class="cmsgs" id="chatMsgs">
+          <div class="msg bot"><div class="mic">🤖</div><div class="mbub">Hi — I'm PrasannaBot. I know Prasanna's full career across 12 years of programme management and GenAI leadership. Click any question on the left or type your own below.</div></div>
+        </div>
+        <div class="cqq">
+          <button class="cq" onclick="qSend(this)">Key achievements?</button>
+          <button class="cq" onclick="qSend(this)">Fit for a PM role?</button>
+          <button class="cq" onclick="qSend(this)">GenAI experience?</button>
+          <button class="cq" onclick="qSend(this)">Tools he uses?</button>
+        </div>
+        <div class="cinrow">
+          <input class="cinp" id="chatInput" type="text" placeholder="Ask about experience, skills, or fit for a role…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="csend" id="sendBtn" onclick="sendMsg()">Send</button>
+        </div>
       </div>
     </div>
   </div>
@@ -493,96 +852,119 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:20px;text
 
 <!-- 90 DAY PLAN -->
 <section id="plan">
-  <div class="eye">// leadership approach</div>
-  <h2>90-Day <em>Leadership Plan</em></h2>
-  <div class="ptabs">
-    <button class="ptab active" onclick="switchPlan(0,this)">Days 1&ndash;30 &nbsp; Discovery</button>
-    <button class="ptab" onclick="switchPlan(1,this)">Days 31&ndash;60 &nbsp; Execution</button>
-    <button class="ptab" onclick="switchPlan(2,this)">Days 61&ndash;90 &nbsp; Scale</button>
-  </div>
-  <div class="ppanel active" id="pp0">
-    <div class="pi"><div class="piico">&#128101;</div><div class="pit">Stakeholder Mapping</div><div class="pid">Identify all key stakeholders &mdash; internal, external, cross-functional. Build relationship maps and communication cadences.</div></div>
-    <div class="pi"><div class="piico">&#128270;</div><div class="pit">Discovery &amp; Listening</div><div class="pid">Deep-dive sessions with teams, clients, and leadership to understand pain points, priorities, and processes.</div></div>
-    <div class="pi"><div class="piico">&#128203;</div><div class="pit">Current State Assessment</div><div class="pid">Audit delivery health, automation maturity, team structure, tooling, and governance models.</div></div>
-    <div class="pi"><div class="piico">&#127919;</div><div class="pit">Goal Alignment</div><div class="pid">Align team objectives with org KPIs. Define success metrics and establish baseline for measurement.</div></div>
-  </div>
-  <div class="ppanel" id="pp1">
-    <div class="pi"><div class="piico">&#9889;</div><div class="pit">Quick Wins</div><div class="pid">Execute 2&ndash;3 high-visibility improvements that build credibility and demonstrate immediate value.</div></div>
-    <div class="pi"><div class="piico">&#128736;</div><div class="pit">Risk Mitigation</div><div class="pid">Establish risk registers, escalation paths, and mitigation playbooks. Address blockers proactively.</div></div>
-    <div class="pi"><div class="piico">&#128196;</div><div class="pit">Governance Framework</div><div class="pid">Implement delivery governance &mdash; cadences, dashboards, RACI matrices, and reporting structures.</div></div>
-    <div class="pi"><div class="piico">&#128200;</div><div class="pit">Delivery Alignment</div><div class="pid">Align sprint cycles with business milestones. Clear owners, timelines, and dependency maps.</div></div>
-  </div>
-  <div class="ppanel" id="pp2">
-    <div class="pi"><div class="piico">&#128640;</div><div class="pit">Scale Improvements</div><div class="pid">Roll out successful pilots at scale &mdash; automation frameworks, process improvements, governance models.</div></div>
-    <div class="pi"><div class="piico">&#129302;</div><div class="pit">Automation Opportunities</div><div class="pid">Identify and prioritise automation use cases. Build business cases and deliver measurable efficiency gains.</div></div>
-    <div class="pi"><div class="piico">&#128181;</div><div class="pit">Value Realization</div><div class="pid">Measure and communicate business value. Build ROI dashboards and success stories for exec stakeholders.</div></div>
-    <div class="pi"><div class="piico">&#128506;</div><div class="pit">Transformation Roadmap</div><div class="pid">Present 12-month roadmap &mdash; GenAI adoption, automation maturity, capability building, strategic milestones.</div></div>
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye">Leadership Approach</div></div>
+    <h2>90-Day <em>Leadership Plan</em></h2>
+    <div class="ptabs">
+      <button class="ptab active" onclick="switchPlan(0,this)">Days 1–30 · Discovery</button>
+      <button class="ptab" onclick="switchPlan(1,this)">Days 31–60 · Execution</button>
+      <button class="ptab" onclick="switchPlan(2,this)">Days 61–90 · Scale</button>
+    </div>
+    <div class="ppanel active" id="pp0">
+      <div class="pi"><div class="piico">👥</div><div class="pit">Stakeholder Mapping</div><div class="pid">Identify all key stakeholders — internal, external, cross-functional. Build relationship maps and communication cadences.</div></div>
+      <div class="pi"><div class="piico">🔍</div><div class="pit">Discovery &amp; Listening</div><div class="pid">Deep-dive sessions with teams, clients, and leadership to understand pain points, priorities, and processes.</div></div>
+      <div class="pi"><div class="piico">📋</div><div class="pit">Current State Assessment</div><div class="pid">Audit delivery health, automation maturity, team structure, tooling, and governance models.</div></div>
+      <div class="pi"><div class="piico">🎯</div><div class="pit">Goal Alignment</div><div class="pid">Align team objectives with org KPIs. Define success metrics and establish baseline for measurement.</div></div>
+    </div>
+    <div class="ppanel" id="pp1">
+      <div class="pi"><div class="piico">⚡</div><div class="pit">Quick Wins</div><div class="pid">Execute 2–3 high-visibility improvements that build credibility and demonstrate immediate value.</div></div>
+      <div class="pi"><div class="piico">🛡</div><div class="pit">Risk Mitigation</div><div class="pid">Establish risk registers, escalation paths, and mitigation playbooks. Address blockers proactively.</div></div>
+      <div class="pi"><div class="piico">📄</div><div class="pit">Governance Framework</div><div class="pid">Implement delivery governance — cadences, dashboards, RACI matrices, and reporting structures.</div></div>
+      <div class="pi"><div class="piico">📈</div><div class="pit">Delivery Alignment</div><div class="pid">Align sprint cycles with business milestones. Clear owners, timelines, and dependency maps.</div></div>
+    </div>
+    <div class="ppanel" id="pp2">
+      <div class="pi"><div class="piico">🚀</div><div class="pit">Scale Improvements</div><div class="pid">Roll out successful pilots at scale — automation frameworks, process improvements, governance models.</div></div>
+      <div class="pi"><div class="piico">🤖</div><div class="pit">Automation Opportunities</div><div class="pid">Identify and prioritise automation use cases. Build business cases and deliver measurable efficiency gains.</div></div>
+      <div class="pi"><div class="piico">💰</div><div class="pit">Value Realisation</div><div class="pid">Measure and communicate business value. Build ROI dashboards and success stories for exec stakeholders.</div></div>
+      <div class="pi"><div class="piico">🗺</div><div class="pit">Transformation Roadmap</div><div class="pid">Present 12-month roadmap — GenAI adoption, automation maturity, capability building, strategic milestones.</div></div>
+    </div>
   </div>
 </section>
 
 <!-- ACHIEVEMENTS -->
 <section id="achievements" class="alt">
-  <div class="eye">// recognition</div>
-  <h2>Awards &amp; <em>Achievements</em></h2>
-  <div class="agrid">
-    <div class="acard"><div class="aic">&#127942;</div><div><div class="at">ACE Award &times;2</div><div class="ad">Won twice at Accenture &mdash; delivery execution excellence and CSR leadership in Bengaluru region.</div></div></div>
-    <div class="acard"><div class="aic">&#128187;</div><div><div class="at">Hackathon Winner &mdash; 1st Prize</div><div class="ad">1st Prize in 36-hour coding hackathon by PCMC, Pune &mdash; competing among 90 teams.</div></div></div>
-    <div class="acard"><div class="aic">&#128161;</div><div><div class="at">Enterprise Innovation Coach</div><div class="ad">Enterprise Idea Coach at Accenture &mdash; mentoring innovation submissions and driving solution thinking at org level.</div></div></div>
-    <div class="acard"><div class="aic">&#128167;</div><div><div class="at">CSR Team Leadership</div><div class="ad">Head of CSR CC Team &mdash; driving enterprise-level engagement, NGO partnerships, and social impact at scale.</div></div></div>
-    <div class="acard"><div class="aic">&#127807;</div><div><div class="at">Sustainability Innovation &mdash; Runner-Up</div><div class="ad">Runner-Up in Sustainability Innovation Challenge 2022, sponsored by BP Energy.</div></div></div>
-    <div class="acard"><div class="aic">&#127881;</div><div><div class="at">HERE Technologies Awards</div><div class="ad">Rising Star (2017), Pioneer Award (2018), Innovation Leader recognition (2019).</div></div></div>
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye">Recognition</div></div>
+    <h2>Awards &amp; <em>Achievements</em></h2>
+    <div class="agrid">
+      <div class="acard"><div class="aic">🏆</div><div><div class="at">ACE Award ×2</div><div class="ad">Won twice at Accenture — delivery execution excellence and CSR leadership in Bengaluru region.</div></div></div>
+      <div class="acard"><div class="aic">💻</div><div><div class="at">Hackathon Winner — 1st Prize</div><div class="ad">1st Prize in 36-hour coding hackathon by PCMC, Pune — competing among 90 teams.</div></div></div>
+      <div class="acard"><div class="aic">💡</div><div><div class="at">Enterprise Innovation Coach</div><div class="ad">Enterprise Idea Coach at Accenture — mentoring innovation submissions and driving solution thinking at org level.</div></div></div>
+      <div class="acard"><div class="aic">💧</div><div><div class="at">CSR Team Leadership</div><div class="ad">Head of CSR CC Team — driving enterprise-level engagement, NGO partnerships, and social impact at scale.</div></div></div>
+      <div class="acard"><div class="aic">🌿</div><div><div class="at">Sustainability Innovation — Runner-Up</div><div class="ad">Runner-Up in Sustainability Innovation Challenge 2022, sponsored by BP Energy.</div></div></div>
+      <div class="acard"><div class="aic">🎉</div><div><div class="at">HERE Technologies Awards</div><div class="ad">Rising Star (2017), Pioneer Award (2018), Innovation Leader recognition (2019).</div></div></div>
+    </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="eye">// get in touch</div>
-  <h2>Let's <em>Connect</em></h2>
-  <p style="color:var(--muted);font-size:14px;max-width:480px;margin-bottom:20px;line-height:1.8;">Whether you're building an AI transformation team, scaling a delivery organisation, or looking for a GenAI program leader &mdash; let's talk.</p>
-  <div class="ccards">
-    <a class="ccard" href="mailto:rprasannaeee@gmail.com"><div class="ccico">&#9993;</div><div><div class="cclbl">Email</div><div class="ccval">rprasannaeee@gmail.com</div></div></a>
-    <a class="ccard" href="https://www.linkedin.com/in/prasanna-r-7608683b" target="_blank" rel="noopener"><div class="ccico">&#128279;</div><div><div class="cclbl">LinkedIn</div><div class="ccval">Prasanna R.</div></div></a>
-    <a class="ccard" href="https://github.com/PrasannaRamalingam" target="_blank" rel="noopener"><div class="ccico">&#128025;</div><div><div class="cclbl">GitHub</div><div class="ccval">PrasannaRamalingam</div></div></a>
-    <div class="ccard"><div class="ccico">&#128205;</div><div><div class="cclbl">Location</div><div class="ccval">Bengaluru, India</div></div></div>
-  </div>
-  <div class="cbtns">
-    <a class="btn-p" href="mailto:rprasannaeee@gmail.com">Send Email</a>
-    <a class="btn-g" href="https://www.linkedin.com/in/prasanna-r-7608683b" target="_blank" rel="noopener">View LinkedIn</a>
+<section id="contact" class="dark">
+  <div class="reveal">
+    <div class="section-label"><div class="section-line"></div><div class="section-eye" style="color:var(--gold)">Get in Touch</div></div>
+    <h2>Let's <em>Connect</em></h2>
+    <p style="color:rgba(240,237,232,0.5);font-size:14px;max-width:480px;margin-bottom:28px;line-height:1.85;font-style:italic;font-family:'Playfair Display',serif;">Whether you're building an AI transformation team, scaling a delivery organisation, or looking for a GenAI programme leader — let's talk.</p>
+    <div class="ccards">
+      <a class="ccard" href="mailto:rprasannaeee@gmail.com"><div class="ccico">✉</div><div><div class="cclbl">Email</div><div class="ccval">rprasannaeee@gmail.com</div></div></a>
+      <a class="ccard" href="https://www.linkedin.com/in/prasanna-r-7608683b" target="_blank" rel="noopener"><div class="ccico">🔗</div><div><div class="cclbl">LinkedIn</div><div class="ccval">Prasanna R.</div></div></a>
+      <a class="ccard" href="https://github.com/PrasannaRamalingam" target="_blank" rel="noopener"><div class="ccico">⌨</div><div><div class="cclbl">GitHub</div><div class="ccval">PrasannaRamalingam</div></div></a>
+      <div class="ccard"><div class="ccico">📍</div><div><div class="cclbl">Location</div><div class="ccval">Bengaluru, India</div></div></div>
+    </div>
+    <div class="cbtns">
+      <a class="btn-p-dark" href="mailto:rprasannaeee@gmail.com">Send Email</a>
+      <a class="btn-g-dark" href="https://www.linkedin.com/in/prasanna-r-7608683b" target="_blank" rel="noopener">View LinkedIn</a>
+    </div>
   </div>
 </section>
 
 <!-- TAKEAWAY -->
 <section id="takeaway">
-  <div class="eye" style="text-align:center">// final word</div>
-  <h2>Why Recruiters <em>Remember</em> Prasanna</h2>
-  <p class="tsub">The rare combination of deep program delivery, hands-on GenAI expertise, product builder mindset, and genuine social impact leadership &mdash; all in one senior professional.</p>
-  <div class="tchips">
-    <div class="tchip"><span>&#127775;</span> Program Leadership</div>
-    <div class="tchip"><span>&#129302;</span> GenAI Expertise</div>
-    <div class="tchip"><span>&#9889;</span> Automation at Scale</div>
-    <div class="tchip"><span>&#128161;</span> Product Thinking</div>
-    <div class="tchip"><span>&#129309;</span> Stakeholder Excellence</div>
-    <div class="tchip"><span>&#128200;</span> Business Value Focus</div>
-    <div class="tchip"><span>&#127798;</span> Social Impact</div>
-    <div class="tchip"><span>&#127942;</span> Award-Winning Leader</div>
-  </div>
-  <div class="fbtns">
-    <button class="btn-p" onclick="goTo('ai')" style="max-width:220px;">&#9998; Ask PrasannaBot</button>
-    <a class="btn-g" href="mailto:rprasannaeee@gmail.com" style="max-width:220px;">Get In Touch</a>
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center"><div class="section-line"></div><div class="section-eye">Final Word</div><div class="section-line"></div></div>
+    <h2 style="text-align:center;margin-top:10px;">Why Recruiters <em>Remember</em> Prasanna</h2>
+    <p class="tsub">The rare combination of deep programme delivery, hands-on GenAI expertise, product builder mindset, and genuine social impact leadership — all in one senior professional.</p>
+    <div class="tchips">
+      <div class="tchip">Programme Leadership</div>
+      <div class="tchip">GenAI Expertise</div>
+      <div class="tchip">Automation at Scale</div>
+      <div class="tchip">Product Thinking</div>
+      <div class="tchip">Stakeholder Excellence</div>
+      <div class="tchip">Business Value Focus</div>
+      <div class="tchip">Social Impact</div>
+      <div class="tchip">Award-Winning Leader</div>
+    </div>
+    <div class="fbtns">
+      <button class="btn-p" onclick="goTo('ai')" style="max-width:220px;">Ask PrasannaBot</button>
+      <a class="btn-g" href="mailto:rprasannaeee@gmail.com" style="max-width:200px;">Get In Touch</a>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div><div class="fn">Prasanna <em>R</em></div><div class="fc">Program Manager &nbsp;&#183;&nbsp; GenAI Consultant &nbsp;&#183;&nbsp; Product Builder &nbsp;&#183;&nbsp; Bengaluru, India</div></div>
+  <div><div class="fn">Prasanna <em>R</em></div><div class="fc">Programme Manager · GenAI Consultant · Product Builder · Bengaluru, India</div></div>
   <div class="fc">&copy; 2026 All rights reserved.</div>
 </footer>
 
 <script>
-// ── SAFE SCROLL — renamed to avoid window.scrollTo conflict ──
+// ── SCROLL REVEAL ──
+try{
+  var revEls=document.querySelectorAll('.reveal');
+  if(typeof IntersectionObserver!=='undefined'){
+    var revObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');}});
+    },{threshold:0.07,rootMargin:'0px 0px -40px 0px'});
+    revEls.forEach(function(el){revObs.observe(el);});
+  }else{
+    revEls.forEach(function(el){el.classList.add('in');});
+  }
+}catch(e){
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+}
+
+// ── SAFE SCROLL ──
 function goTo(id){
   try{
     var el=document.getElementById(id);
-    if(el){var top=el.getBoundingClientRect().top+window.pageYOffset-60;window.scrollTo({top:top,behavior:'smooth'});}
+    if(el){var top=el.getBoundingClientRect().top+window.pageYOffset-64;window.scrollTo({top:top,behavior:'smooth'});}
   }catch(e){}
 }
 
@@ -605,7 +987,7 @@ function switchPlan(i,btn){
 var QS=[
   "Tell me about Prasanna",
   "Why should we hire him",
-  "Program Management experience",
+  "Programme Management experience",
   "GenAI initiatives he led",
   "Business value delivered",
   "Industries he worked in",
@@ -636,136 +1018,105 @@ try{
 
 // ── SMART ANSWERS ──
 var ANSWERS={
-  "tell me about prasanna":"Prasanna R. is a Program Management and Automation Transformation Leader with 12+ years of experience. He currently leads GenAI deployments at Accenture Solutions, delivering $6M+ in business value and saving 25K+ hours annually. Previously he led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. He also independently builds AI products &mdash; including NutriLens AI, Cluely, OpsDNA, SLA Breach Predictor and Karigari.",
-  "why should we hire him":"Prasanna brings a rare combination: deep program delivery expertise ($6M+ value delivered), hands-on GenAI leadership, product builder mindset (6 live products), and exceptional stakeholder management. He doesn't just manage programs &mdash; he transforms them. He has led Autonomous Driving projects for BMW and Audi, driven enterprise GenAI adoption at Accenture, and independently builds AI products. A proven leader, innovation coach, and serial builder.",
-  "program management experience":"Prasanna has 12+ years of end-to-end program management across GenAI platform deployments, automotive AI/ML projects, and industrial automation. He holds SAFe Agilist, CSM, ITIL v4, Lean Practitioner certifications and an MBA in Project Management (UBI Brussels). He has delivered consistently across Agile, Scrum, and Waterfall environments for global enterprise clients.",
+  "tell me about prasanna":"Prasanna R. is a Programme Management and Automation Transformation Leader with 12+ years of experience. He currently leads GenAI deployments at Accenture Solutions, delivering $6M+ in business value and saving 25K+ hours annually. Previously he led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. He also independently builds AI products — including NutriLens AI, Cluely, OpsDNA, SLA Breach Predictor and Karigari.",
+  "why should we hire him":"Prasanna brings a rare combination: deep programme delivery expertise ($6M+ value delivered), hands-on GenAI leadership, product builder mindset (6 live products), and exceptional stakeholder management. He doesn't just manage programmes — he transforms them. He has led Autonomous Driving projects for BMW and Audi, driven enterprise GenAI adoption at Accenture, and independently builds AI products. A proven leader, innovation coach, and serial builder.",
+  "programme management experience":"Prasanna has 12+ years of end-to-end programme management across GenAI platform deployments, automotive AI/ML projects, and industrial automation. He holds SAFe Agilist, CSM, ITIL v4, Lean Practitioner certifications and an MBA in Project Management (UBI Brussels). He has delivered consistently across Agile, Scrum, and Waterfall environments for global enterprise clients.",
   "genai initiatives he led":"At Accenture, Prasanna led the enterprise-wide deployment of GenWizard (GenAI &amp; Agentic AI platform) across multi-client environments, delivering $6M+ in savings and reducing 25K+ hours/year. He defines GenAI enablement strategies, conducts automation maturity assessments, and serves as a Trusted GenAI SME advising delivery leadership. He has also built 3 live AI products independently: NutriLens AI, Cluely, and OpsDNA.",
   "business value delivered":"Prasanna has delivered: $6M+ operational savings from GenAI deployments, 25K+ hours reduced annually through automation, 20K+ hours saved via enterprise tracking platform (1,000+ users), 35% reporting accuracy improvement, 40% faster root-cause resolution from his 25-member analytics team, and 15K+ hours annual productivity gains from the Innovation Framework adopted by 300+ users.",
   "industries he worked in":"Prasanna has worked across Technology Consulting, Location Intelligence, and Industrial Automation. At Accenture he serves global enterprise clients across multiple verticals. At HERE Technologies he led Autonomous Driving and Location Data projects for BMW and Audi. Earlier he led industrial automation projects at Gandhi Automations and fire safety projects at Ceasefire Industries.",
-  "tell me about karigari":"Karigari is a social impact marketplace Prasanna built to empower NGOs and artisans with digital storefronts &mdash; bridging traditional craftsmanship with modern e-commerce. It reflects his personal commitment to technology for social good, complementing his CSR leadership at Accenture. Available on GitHub at github.com/PrasannaRamalingam/karigari.",
+  "tell me about karigari":"Karigari is a social impact marketplace Prasanna built to empower NGOs and artisans with digital storefronts — bridging traditional craftsmanship with modern e-commerce. It reflects his personal commitment to technology for social good, complementing his CSR leadership at Accenture. Available on GitHub at github.com/PrasannaRamalingam/karigari.",
   "tell me about opsdna":"OpsDNA is an Operational Intelligence Platform Prasanna built to unify operational data and surface actionable insights for enterprise delivery teams. It is live at prasannaramalingam.github.io/OpsDNA and available on GitHub. It demonstrates his ability to identify enterprise pain points and deliver production-quality solutions independently.",
-  "his leadership style":"Prasanna leads with a coaching and enablement mindset &mdash; he builds teams, not just manages them. He has formally served as an Enterprise Innovation Coach at Accenture, mentoring innovation submissions org-wide. He bridges technical delivery and business strategy fluently, earning trust at all levels from engineers to C-suite. His ACE Award reflects both his delivery excellence and his culture-building through CSR.",
-  "what makes him different":"Three things set Prasanna apart: (1) He executes at enterprise scale &mdash; $6M+ value delivered, not just planned. (2) He builds independently &mdash; 6 live AI and tech products on GitHub. (3) He leads with purpose &mdash; CSR champion, innovation coach, and social impact builder. Most senior PMs can manage delivery. Few can also advise on GenAI strategy, build AI products, coach innovation, and lead social impact programmes simultaneously.",
-  "csr and social impact work":"Prasanna served as Head of CSR CC Team at Accenture Bengaluru, driving enterprise-level engagement programs, NGO partnerships, and social impact at scale. He won the ACE Award in 2024 for this work and was Runner-Up in the Sustainability Innovation Challenge 2022 (sponsored by BP Energy). His Karigari project &mdash; a marketplace for NGOs and artisans &mdash; reflects his personal commitment to technology for social good.",
+  "his leadership style":"Prasanna leads with a coaching and enablement mindset — he builds teams, not just manages them. He has formally served as an Enterprise Innovation Coach at Accenture, mentoring innovation submissions org-wide. He bridges technical delivery and business strategy fluently, earning trust at all levels from engineers to C-suite. His ACE Award reflects both his delivery excellence and his culture-building through CSR.",
+  "what makes him different":"Three things set Prasanna apart: (1) He executes at enterprise scale — $6M+ value delivered, not just planned. (2) He builds independently — 6 live AI and tech products on GitHub. (3) He leads with purpose — CSR champion, innovation coach, and social impact builder. Most senior PMs can manage delivery. Few can also advise on GenAI strategy, build AI products, coach innovation, and lead social impact programmes simultaneously.",
+  "csr and social impact work":"Prasanna served as Head of CSR CC Team at Accenture Bengaluru, driving enterprise-level engagement programs, NGO partnerships, and social impact at scale. He won the ACE Award in 2024 for this work and was Runner-Up in the Sustainability Innovation Challenge 2022 (sponsored by BP Energy). His Karigari project — a marketplace for NGOs and artisans — reflects his personal commitment to technology for social good.",
   "how he manages stakeholders":"Prasanna is a trusted cross-functional stakeholder manager with experience spanning engineering teams, delivery managers, product owners, C-suite executives, and enterprise clients including BMW and Audi at HERE Technologies. He bridges techno-functional gaps, aligns on scope and milestones proactively, manages escalations with transparency, and converts stakeholder relationships into long-term delivery partnerships."
 };
 
 function getSmartAnswer(msg){
   var m=msg.toLowerCase().trim();
+  if(ANSWERS[m])return ANSWERS[m];
 
-  // GENAI — must come before generic 'ai' checks
-  if(m.includes('genai')||m.includes('gen ai')||m.includes('genwizard')||m.includes('agentic')||m.includes('genai experience'))
+  if(m.includes('genai')||m.includes('gen ai')||m.includes('genwizard')||m.includes('agentic'))
     return "At Accenture, Prasanna led the full enterprise deployment of GenWizard (GenAI & Agentic AI platform) across multi-client environments, delivering $6M+ in savings and reducing 25K+ hours per year. He defines GenAI enablement strategies, conducts automation maturity assessments, and serves as a Trusted GenAI SME advising delivery leadership on OPERA scoring and governance. He has also independently built 3 live AI products: NutriLens AI, Cluely, and OpsDNA.";
 
-  // ABOUT / WHO IS
-  if(m.includes('about prasanna')||m.includes('who is')||m.includes('tell me about')||m.includes('tell me'))
-    return "Prasanna R. is a Program Management and Automation Transformation Leader with 12+ years of experience. He currently leads GenAI deployments at Accenture, delivering $6M+ in business value and saving 25K+ hours annually. Previously he led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. He also independently builds AI products including NutriLens AI, Cluely, OpsDNA, SLA Breach Predictor and Karigari.";
+  if(m.includes('about prasanna')||m.includes('who is')||m.includes('tell me'))
+    return "Prasanna R. is a Programme Management and Automation Transformation Leader with 12+ years of experience. He currently leads GenAI deployments at Accenture, delivering $6M+ in business value and saving 25K+ hours annually. Previously he led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. He also independently builds AI products including NutriLens AI, Cluely, OpsDNA, SLA Breach Predictor and Karigari.";
 
-  // ACHIEVEMENTS / AWARDS
-  if(m.includes('achiev')||m.includes('award')||m.includes('key achieve')||m.includes('accomplish')||m.includes('win')||m.includes('won'))
+  if(m.includes('achiev')||m.includes('award')||m.includes('accomplish')||m.includes('win')||m.includes('won'))
     return "Key achievements: $6M+ business value from GenAI deployments at Accenture, 25K+ hours saved annually via automation, ACE Award winner twice, 1st Prize in 36-hour hackathon among 90 teams, Runner-Up in BP Energy Sustainability Innovation Challenge 2022, Rising Star (2017), Pioneer Award (2018), and Innovation Leader (2019) at HERE Technologies.";
 
-  // PM ROLE / PROGRAM MANAGEMENT
-  if(m.includes('pm role')||m.includes('program manag')||m.includes('project manag')||m.includes('fit for')||m.includes('good fit'))
-    return "Prasanna is an excellent fit for Program Management roles. He has 12+ years of end-to-end PM experience spanning GenAI platform deployments, automotive AI/ML projects, and industrial automation. He holds SAFe Agilist, CSM, ITIL v4, Lean Practitioner certifications and an MBA in Project Management (UBI Brussels). He has delivered across Agile, Scrum, and Waterfall environments for global enterprise clients.";
+  if(m.includes('pm role')||m.includes('program manag')||m.includes('project manag')||m.includes('fit for'))
+    return "Prasanna is an excellent fit for Programme Management roles. He has 12+ years of end-to-end PM experience spanning GenAI platform deployments, automotive AI/ML projects, and industrial automation. He holds SAFe Agilist, CSM, ITIL v4, Lean Practitioner certifications and an MBA in Project Management (UBI Brussels). He has delivered across Agile, Scrum, and Waterfall environments for global enterprise clients.";
 
-  // TOOLS / TECHNOLOGY
   if(m.includes('tool')||m.includes('tech')||m.includes('software')||m.includes('platform')||m.includes('uses'))
     return "Prasanna is proficient in JIRA, Confluence, MS Project, Visio, MS Office Suite, AWS (SAA-C02 certified), Azure (AZ-900 certified), SAP MM, and RPA (Automation Anywhere). He also works with GenAI platforms including GenWizard, and has built full-stack AI products using React and Supabase.";
 
-  // BUSINESS VALUE / VALUE DELIVERED
   if(m.includes('business value')||m.includes('value deliver')||m.includes('impact')||m.includes('result')||m.includes('roi'))
     return "Prasanna has delivered: $6M+ in operational savings from GenAI deployments, 25K+ hours reduced annually through automation, 20K+ hours saved via enterprise tracking platform for 1,000+ users, 35% reporting accuracy improvement, 40% faster root-cause resolution from his 25-member analytics team, and 15K+ hours annual productivity gains from an Innovation Framework adopted by 300+ users.";
 
-  // SALARY / COMPENSATION
-  if(m.includes('salary')||m.includes('compensation')||m.includes('ctc')||m.includes('pay')||m.includes('package')||m.includes('lpa')||m.includes('lakh')||m.includes('money')||m.includes('cost'))
+  if(m.includes('salary')||m.includes('compensation')||m.includes('ctc')||m.includes('pay')||m.includes('package'))
     return "Salary and compensation details are not shared here. Please reach Prasanna directly at <strong>rprasannaeee@gmail.com</strong> or connect on LinkedIn at <strong>linkedin.com/in/prasanna-r-7608683b</strong> — he would be happy to discuss expectations in the context of a specific opportunity.";
 
-  // CONTACT / REACH / HIRE
   if(m.includes('contact')||m.includes('reach')||m.includes('email')||m.includes('hire')||m.includes('available'))
-    return "You can reach Prasanna at <strong>rprasannaeee@gmail.com</strong> or connect on LinkedIn at <strong>linkedin.com/in/prasanna-r-7608683b</strong>. He is based in Bengaluru, India and is open to senior roles in Program Management, GenAI Consulting, and Automation Transformation.";
+    return "You can reach Prasanna at <strong>rprasannaeee@gmail.com</strong> or connect on LinkedIn at <strong>linkedin.com/in/prasanna-r-7608683b</strong>. He is based in Bengaluru, India and is open to senior roles in Programme Management, GenAI Consulting, and Automation Transformation.";
 
-  // CERTIFICATIONS
   if(m.includes('cert')||m.includes('qualif')||m.includes('degree')||m.includes('mba')||m.includes('safe')||m.includes('csm')||m.includes('itil'))
     return "Prasanna holds: SAFe Agilist, AWS SAA-C02, AZ-900 Azure, CSM (Scrum Master), ITIL v4, RPA Professional (Automation Anywhere), Lean Practitioner & Guide, SAP MM, and an MBA in Project Management from United Business Institute (UBI), Brussels, Belgium.";
 
-  // PROJECTS / PRODUCTS BUILT
   if(m.includes('project')||m.includes('product')||m.includes('built')||m.includes('app')||m.includes('portfolio'))
-    return "Prasanna has built 6 live products: SLA Breach Predictor (AI-driven SLA risk prediction), Runbook Generator (AI automated runbooks), OpsDNA (live Operational Intelligence Platform at prasannaramalingam.github.io/OpsDNA), Karigari (NGO/artisan digital marketplace), Cluely AI (live AI discovery game), and NutriLens AI (live AI nutrition tracker for Indian foods).";
+    return "Prasanna has built 6 live products: SLA Breach Predictor (AI-driven SLA risk prediction), Runbook Generator (AI automated runbooks), OpsDNA (live Operational Intelligence Platform), Karigari (NGO/artisan digital marketplace), Cluely AI (live AI discovery game), and NutriLens AI (live AI nutrition tracker for Indian foods).";
 
-  // KARIGARI
   if(m.includes('karigari'))
     return "Karigari is a social impact marketplace Prasanna built to empower NGOs and artisans with digital storefronts — bridging traditional craftsmanship with modern e-commerce. It reflects his personal commitment to technology for social good, complementing his CSR leadership at Accenture. Available on GitHub at github.com/PrasannaRamalingam/karigari.";
 
-  // OPSDNA
   if(m.includes('opsdna')||m.includes('ops dna'))
     return "OpsDNA is an Operational Intelligence Platform Prasanna built to unify operational data and surface actionable insights for enterprise delivery teams. It is live at prasannaramalingam.github.io/OpsDNA and on GitHub. It demonstrates his ability to identify enterprise pain points and ship production-quality solutions independently.";
 
-  // LEADERSHIP STYLE
-  if(m.includes('leader')||m.includes('style')||m.includes('manage team')||m.includes('how does he lead'))
+  if(m.includes('leader')||m.includes('style')||m.includes('manage team'))
     return "Prasanna leads with a coaching and enablement mindset — he builds teams, not just manages them. He has formally served as an Enterprise Innovation Coach at Accenture, mentoring innovation submissions org-wide. He bridges technical delivery and business strategy fluently, earning trust at all levels from engineers to C-suite. His ACE Award reflects both delivery excellence and culture-building through CSR.";
 
-  // STAKEHOLDER MANAGEMENT
   if(m.includes('stakeholder')||m.includes('client')||m.includes('manage relation'))
     return "Prasanna is a trusted cross-functional stakeholder manager with experience spanning engineering teams, delivery managers, product owners, C-suite executives, and enterprise clients including BMW and Audi at HERE Technologies. At Accenture, he manages relationships across client organisations and internal delivery, solutioning, and engineering teams simultaneously, bridging techno-functional gaps with clarity and trust.";
 
-  // WHY HIRE / DIFFERENT / UNIQUE
-  if(m.includes('why hire')||m.includes('different')||m.includes('unique')||m.includes('stand out')||m.includes('why should'))
+  if(m.includes('why hire')||m.includes('different')||m.includes('unique')||m.includes('stand out'))
     return "Three things set Prasanna apart: (1) He executes at enterprise scale — $6M+ value delivered, not just planned. (2) He builds independently — 6 live AI and tech products on GitHub, not just a PM who manages others. (3) He leads with purpose — CSR champion, innovation coach, and social impact builder. Most senior PMs manage delivery. Prasanna also advises on GenAI strategy, builds AI products, coaches innovation, and runs social impact programmes.";
 
-  // CSR / SOCIAL IMPACT
-  if(m.includes('csr')||m.includes('social impact')||m.includes('volunteer')||m.includes('ngo')||m.includes('community'))
+  if(m.includes('csr')||m.includes('social impact')||m.includes('volunteer')||m.includes('ngo'))
     return "Prasanna served as Head of CSR CC Team at Accenture Bengaluru, driving enterprise-level engagement programs, NGO partnerships, and social impact at scale. He won the ACE Award in 2024 for this work and was Runner-Up in the Sustainability Innovation Challenge 2022 (sponsored by BP Energy). His Karigari project — a marketplace for NGOs and artisans — reflects his personal commitment to technology for social good.";
 
-  // ACCENTURE
   if(m.includes('accenture'))
     return "At Accenture Solutions (Aug 2021–Present), Prasanna serves as Application Development Associate Manager and Automation Architect. He led the enterprise deployment of GenWizard (GenAI & Agentic AI platform), delivering $6M+ in business value, saving 25K+ hours annually, and building a 25-member analytics team that improved root-cause resolution by 40%.";
 
-  // HERE TECHNOLOGIES / BMW / AUDI
   if(m.includes('here')||m.includes('bmw')||m.includes('audi')||m.includes('autonomous')||m.includes('driving'))
     return "At HERE Technologies (Jul 2017–Jul 2021), Prasanna led the AI & ML-based Autonomous Driving project for BMW and Audi across NA and EU markets, managing a team of 20+. He delivered the Lane Model and Localization projects on time, and won Rising Star (2017), Pioneer Award (2018), and Innovation Leader (2019).";
 
-  // INDUSTRIES
-  if(m.includes('industr')||m.includes('sector')||m.includes('domain')||m.includes('worked in'))
-    return "Prasanna has worked across Technology Consulting, Location Intelligence, Automotive AI, and Industrial Automation. At Accenture he serves global enterprise clients. At HERE Technologies he worked on Autonomous Driving for BMW and Audi. Earlier he led industrial automation and fire safety projects at Gandhi Automations and Ceasefire Industries.";
-
-  // AUTOMATION
   if(m.includes('automat'))
     return "Prasanna has driven automation transformation at enterprise scale — designing and deploying automation platforms that saved 20K+ hours/year for 1,000+ users, building a 25-member automation analytics team, and establishing an Innovation Framework adopted by 300+ users delivering 15K+ hours annual productivity gains. He is certified in RPA (Automation Anywhere) and has led automation blueprint design and deployment governance.";
 
-  // STRENGTHS
-  if(m.includes('strength')||m.includes('best at')||m.includes('good at')||m.includes('excel')||m.includes('superpower'))
-    return "Prasanna's key strengths are: <strong>Enterprise Program Delivery</strong> — consistently delivering complex programmes on time and on budget; <strong>GenAI Strategy & Execution</strong> — translating AI vision into measurable enterprise outcomes ($6M+ delivered); <strong>Stakeholder Management</strong> — trusted by clients from BMW/Audi to C-suite at Accenture; and <strong>Innovation Leadership</strong> — coaching teams, building products, and driving transformation simultaneously.";
+  if(m.includes('strength')||m.includes('best at')||m.includes('good at')||m.includes('superpower'))
+    return "Prasanna's key strengths are: <strong>Enterprise Programme Delivery</strong> — consistently delivering complex programmes on time and on budget; <strong>GenAI Strategy & Execution</strong> — translating AI vision into measurable enterprise outcomes ($6M+ delivered); <strong>Stakeholder Management</strong> — trusted by clients from BMW/Audi to C-suite at Accenture; and <strong>Innovation Leadership</strong> — coaching teams, building products, and driving transformation simultaneously.";
 
-  // WEAKNESSES
-  if(m.includes('weakness')||m.includes('improve')||m.includes('area of improvement')||m.includes('development area')||m.includes('shortcoming'))
+  if(m.includes('weakness')||m.includes('improve')||m.includes('development area'))
     return "Prasanna's growth area is <strong>slowing down to delegate more</strong> — his strong bias for execution and ownership sometimes means he takes on more than he needs to. He actively works on this by building strong, empowered teams and trusting them with ownership. His Innovation Framework at Accenture (adopted by 300+ users) is a direct outcome of shifting from doing to enabling.";
 
-  // TELL ME ABOUT YOURSELF (interview opener)
   if(m.includes('tell me about yourself')||m.includes('introduce yourself')||m.includes('walk me through')||m.includes('your background'))
-    return "I'm Prasanna R., a Program Management and Automation Transformation Leader with 12+ years of experience. I currently lead GenAI and automation deployment programmes at Accenture, where I've delivered $6M+ in business value and saved 25K+ hours annually. Before this I led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. Beyond my corporate role, I independently build AI products — including NutriLens AI, OpsDNA, and Karigari. I'm passionate about combining program leadership, GenAI strategy, and product thinking to deliver real business outcomes.";
+    return "I'm Prasanna R., a Programme Management and Automation Transformation Leader with 12+ years of experience. I currently lead GenAI and automation deployment programmes at Accenture, where I've delivered $6M+ in business value and saved 25K+ hours annually. Before this I led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. Beyond my corporate role, I independently build AI products — including NutriLens AI, OpsDNA, and Karigari. I'm passionate about combining programme leadership, GenAI strategy, and product thinking to deliver real business outcomes.";
 
-  // WHERE DO YOU SEE YOURSELF
-  if(m.includes('5 years')||m.includes('five years')||m.includes('see yourself')||m.includes('future goal')||m.includes('career goal'))
+  if(m.includes('5 years')||m.includes('five years')||m.includes('see yourself')||m.includes('future goal'))
     return "In the next 3–5 years, Prasanna aims to step into a <strong>Senior Director or VP-level Program/Transformation role</strong> — leading large-scale GenAI and digital transformation programmes across global enterprises. He also aims to scale his AI products (NutriLens AI, OpsDNA, Karigari) into full ventures that deliver measurable social and business impact.";
 
-  // BIGGEST ACHIEVEMENT
-  if(m.includes('biggest achievement')||m.includes('proudest')||m.includes('most proud')||m.includes('greatest accomplishment'))
-    return "Prasanna's proudest achievement is leading the <strong>end-to-end GenWizard enterprise deployment at Accenture</strong> — a complex, multi-client GenAI programme that delivered $6M+ in savings and eliminated 25K+ hours of manual effort annually. Beyond the numbers, he built and mentored the team, institutionalised the Innovation Framework, and won the ACE Award for his concurrent CSR leadership. It reflects the full combination of technical depth, programme leadership, and people skills he brings to every role.";
+  if(m.includes('biggest achievement')||m.includes('proudest')||m.includes('most proud'))
+    return "Prasanna's proudest achievement is leading the <strong>end-to-end GenWizard enterprise deployment at Accenture</strong> — a complex, multi-client GenAI programme that delivered $6M+ in savings and eliminated 25K+ hours of manual effort annually. Beyond the numbers, he built and mentored the team, institutionalised the Innovation Framework, and won the ACE Award for his concurrent CSR leadership.";
 
-  // HANDLING FAILURE / DIFFICULT SITUATION
-  if(m.includes('failure')||m.includes('difficult situation')||m.includes('challenge you faced')||m.includes('conflict')||m.includes('handle pressure')||m.includes('tough situation'))
+  if(m.includes('failure')||m.includes('difficult situation')||m.includes('challenge')||m.includes('conflict')||m.includes('handle pressure'))
     return "Prasanna approaches challenges with a <strong>structured risk-first mindset</strong>. When the GenWizard deployment faced resistance from client stakeholders mid-programme, he organised structured discovery sessions, realigned expectations, and reframed the value proposition — converting blockers into champions. He believes every difficult situation is a stakeholder management opportunity and a chance to demonstrate delivery credibility.";
 
-  // MOTIVATION / WHY THIS ROLE
-  if(m.includes('motivat')||m.includes('why this role')||m.includes('why do you want')||m.includes('passion')||m.includes('why join'))
-    return "Prasanna is motivated by <strong>delivering outcomes that matter at scale</strong>. He finds deep satisfaction in leading programmes where technology, strategy, and people intersect — whether that's a $6M+ GenAI transformation at Accenture, an autonomous driving programme for BMW, or a digital marketplace empowering NGO artisans through Karigari. He is drawn to roles where he can combine programme leadership, GenAI expertise, and innovation to create lasting enterprise impact.";
+  if(m.includes('motivat')||m.includes('why this role')||m.includes('why do you want')||m.includes('passion'))
+    return "Prasanna is motivated by <strong>delivering outcomes that matter at scale</strong>. He finds deep satisfaction in leading programmes where technology, strategy, and people intersect — whether that's a $6M+ GenAI transformation at Accenture, an autonomous driving programme for BMW, or a digital marketplace empowering NGO artisans through Karigari.";
 
-  // TEAM / COLLABORATION
-  if(m.includes('team player')||m.includes('collaborate')||m.includes('work with others')||m.includes('cross functional')||m.includes('teamwork'))
+  if(m.includes('team player')||m.includes('collaborate')||m.includes('cross functional')||m.includes('teamwork'))
     return "Prasanna is a proven cross-functional leader who has managed teams of 20+ across engineering, design, product, and delivery functions. At Accenture he built a 25-member automation analytics team from scratch and at HERE Technologies he led a 20+ member team across NA and EU markets. He is known for being a coaching leader who builds team capability while maintaining high delivery standards.";
 
-  // DEFAULT — truly unknown
   return "I don't have specific details on that topic in Prasanna's profile. For anything not covered here, please reach him directly at <strong>rprasannaeee@gmail.com</strong> or on LinkedIn at <strong>linkedin.com/in/prasanna-r-7608683b</strong> — he would be happy to answer personally.";
 }
 
@@ -804,7 +1155,6 @@ try{
 }catch(e){window.setTimeout(runAboutCounters,800);}
 
 // ── CHAT ENGINE ──
-
 function sendMsg(){
   var inp=document.getElementById('chatInput');
   if(!inp)return;
@@ -814,35 +1164,31 @@ function sendMsg(){
   addMsg('user',msg);
   processMsg(msg);
 }
-
 function qSend(btn){
   document.getElementById('chatInput').value=btn.textContent;sendMsg();
 }
-
 function addMsg(role,html){
   try{
     var c=document.getElementById('chatMsgs');
     var d=document.createElement('div');
     d.className='msg '+role;
     d.innerHTML=(role==='user')
-      ?'<div class="mic">&#128100;</div><div class="mbub">'+html+'</div>'
-      :'<div class="mic">&#129302;</div><div class="mbub">'+html+'</div>';
+      ?'<div class="mic">👤</div><div class="mbub">'+html+'</div>'
+      :'<div class="mic">🤖</div><div class="mbub">'+html+'</div>';
     c.appendChild(d);
     c.scrollTop=c.scrollHeight;
   }catch(e){}
 }
-
 function addTyping(){
   try{
     var c=document.getElementById('chatMsgs');
     var d=document.createElement('div');
     d.className='msg bot';d.id='typing';
-    d.innerHTML='<div class="mic">&#129302;</div><div class="mbub"><div class="tdots"><span></span><span></span><span></span></div></div>';
+    d.innerHTML='<div class="mic">🤖</div><div class="mbub"><div class="tdots"><span></span><span></span><span></span></div></div>';
     c.appendChild(d);c.scrollTop=c.scrollHeight;
   }catch(e){}
 }
 function removeTyping(){try{var t=document.getElementById('typing');if(t)t.remove();}catch(e){}}
-
 function processMsg(msg){
   var btn=document.getElementById('sendBtn');
   if(btn)btn.disabled=true;
@@ -854,7 +1200,6 @@ function processMsg(msg){
     if(btn)btn.disabled=false;
   },400);
 }
-
 </script>
 </body>
 </html>
