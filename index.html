@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Prasanna R — Program Manager · GenAI Consultant · Product Builder</title>
+<title>Prasanna R — Delivery Transformation Leader | Program Manager | Engineering Manager | GenAI &amp; Agentic AI | Product Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@
   --rule:rgba(184,149,106,0.25);
   --rule2:rgba(184,149,106,0.12);
   --white:#FFFFFF;
+  --pad:28px;
 }
 
 html{scroll-behavior:smooth;}
@@ -40,7 +41,7 @@ body{background:var(--paper);color:var(--body);font-family:'Inter',sans-serif;fo
 nav{
   position:fixed;top:0;left:0;right:0;z-index:999;
   height:64px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 28px;
+  padding:0 var(--pad);
   background:rgba(247,245,242,0.96);
   backdrop-filter:blur(20px);
   border-bottom:1px solid var(--rule);
@@ -84,7 +85,7 @@ nav{
 /* HERO */
 #hero{
   min-height:100vh;display:flex;align-items:center;
-  padding:100px 28px 72px;
+  padding:100px var(--pad) 72px;
   position:relative;
   background:var(--ink);
   overflow:hidden;
@@ -204,7 +205,7 @@ nav{
 .meta-divider{width:1px;height:48px;background:rgba(184,149,106,0.3);align-self:center;margin:0 16px;}
 
 /* SECTIONS */
-section{padding:72px 28px;background:var(--paper);}
+section{padding:72px var(--pad);background:var(--paper);}
 section.alt{background:var(--paper2);}
 section.dark{background:var(--ink);color:#F0EDE8;}
 
@@ -610,7 +611,7 @@ section.dark .ccards{display:flex;flex-direction:column;gap:1px;}
 /* FOOTER */
 footer{
   background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);
-  padding:24px 28px;
+  padding:24px var(--pad);
   display:flex;flex-direction:column;gap:4px;
   align-items:center;text-align:center;
 }
@@ -624,14 +625,14 @@ footer{
 
 /* DESKTOP */
 @media(min-width:768px){
-  nav{padding:0 56px;}
+  
   .hbg{display:none !important;}
   .nav-links{display:flex !important;}
   .hero-meta{display:flex !important;}
-  #hero{padding:130px 56px 100px;}
+  #hero{padding:130px var(--pad) 100px;}
   .hbtns{flex-direction:row;flex-wrap:wrap;}
   .btn-p,.btn-g{width:auto;}
-  section{padding:96px 56px;}
+  section{padding:96px var(--pad);}
   .about-counters{grid-template-columns:repeat(6,1fr);}
   .ac{border-bottom:none;}
   .ac:nth-child(3){border-right:1px solid var(--rule);}
@@ -644,9 +645,53 @@ footer{
   .ai-qs{margin-bottom:0;height:fit-content;}
   section.dark .ccards{display:grid;grid-template-columns:1fr 1fr;gap:1px;}
   .cbtns{flex-direction:row;}
-  footer{flex-direction:row;justify-content:space-between;text-align:left;padding:24px 56px;}
+  footer{flex-direction:row;justify-content:space-between;text-align:left;padding:24px var(--pad);}
   .fbtns{flex-direction:row;justify-content:center;}
   .tchip{padding:10px 22px;}
+}
+
+/* ===== REVISION: layout, hero, certs, chat ===== */
+.hero-eyebrow{align-items:flex-start;margin-bottom:12px;}
+.hero-eyebrow-line{margin-top:9px;flex-shrink:0;}
+.hero-eyebrow-text{letter-spacing:1.6px;line-height:1.75;}
+.hero-status-row{margin:0 0 30px 52px;}
+.hero-status{margin-left:0;}
+.hero-stats{display:flex;margin-top:44px;padding-top:26px;border-top:1px solid rgba(184,149,106,0.25);max-width:640px;}
+.hero-stat{padding-right:22px;margin-right:22px;border-right:1px solid rgba(184,149,106,0.25);}
+.hero-stat:last-child{border-right:none;margin-right:0;padding-right:0;}
+.hero-stat .meta-num{font-size:26px;}
+.about-p{max-width:820px;}
+.cert-badge-icon{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.3px;}
+.cert-card:last-child{grid-column:1/-1;}
+.cert-card.featured{grid-column:1/-1;background:var(--ink);padding:24px 26px;}
+.cert-card.featured::before{transform:scaleX(1);}
+.cert-card.featured:hover{background:var(--ink2);}
+.cert-card.featured .cert-badge-icon{width:52px;height:52px;font-size:15px;background:rgba(184,149,106,0.12);border-color:rgba(184,149,106,0.45);}
+.cert-card.featured .cert-name{font-family:'Playfair Display',serif;font-size:18px;color:#F0EDE8;}
+.cert-card.featured .cert-code{color:var(--gold2);font-size:12.5px;letter-spacing:1px;}
+.cert-card.featured .cert-issuer{color:rgba(240,237,232,0.5);}
+.cert-card.featured .cert-tag{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.piico{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:6px;}
+.aic{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.4px;text-align:center;}
+.cmsgs{height:440px;}
+.ai-qs{max-height:230px;overflow-y:auto;}
+.fbtns .btn-g{color:var(--ink);border-color:rgba(15,21,32,0.3);}
+.fbtns .btn-g:hover{border-color:var(--gold);color:var(--gold);}
+@media(max-width:480px){
+  .hero-eyebrow-text{letter-spacing:1.2px;font-size:10.5px;}
+  .hero-eyebrow-line{width:24px;}
+  .hero-status-row{margin-left:36px;}
+  .hero-stat{padding-right:14px;margin-right:14px;}
+  .hero-stat .meta-num{font-size:22px;}
+  .hero-stat .meta-lbl{font-size:9px;}
+}
+@media(min-width:768px){
+  :root{--pad:max(56px,calc((100vw - 1240px)/2));}
+  .pgrid .pcard:last-child:nth-child(3n+1){grid-column:1/-1;}
+  .cert-grid{grid-template-columns:repeat(3,1fr);}
+  .cert-card:last-child{grid-column:auto;}
+  .cert-card.featured{grid-column:1/-1;}
+  .ai-qs{max-height:640px;}
 }
 </style>
 </head>
@@ -688,13 +733,13 @@ footer{
   <div class="hero-inner">
     <div class="hero-eyebrow">
       <div class="hero-eyebrow-line"></div>
-      <div class="hero-eyebrow-text">Program Manager · GenAI Consultant · Product Builder</div>
-      <div class="hero-status"><span class="status-dot"></span>Open to Senior Roles · Bengaluru</div>
+      <div class="hero-eyebrow-text">Delivery Transformation Leader | Program Manager | Engineering Manager | AD &amp; AMS | Automation Coach/Consultant | GenAI &amp; Agentic AI | Product Builder</div>
     </div>
+    <div class="hero-status-row"><div class="hero-status"><span class="status-dot"></span>Open to Senior Roles · Bengaluru</div></div>
     <div class="hname">Prasanna <em>R</em></div>
     <div class="h-divider"></div>
     <div class="htag">Transforming enterprise challenges into scalable outcomes</div>
-    <p class="hsub">15+ years driving programme management, enterprise transformation, automation, GenAI adoption, and innovation across global clients and industries.</p>
+    <p class="hsub">15+ years across Application Development (AD), Application Maintenance Services (AMS), SRE, Automation, and AI-led Transformation — driving GenAI and Agentic AI initiatives across global clients and industries.</p>
     <div class="hbtns">
       <button class="btn-p" onclick="goTo('ai')">Talk to My AI Assistant</button>
       <button class="btn-g" onclick="goTo('projects')">Explore My Work</button>
@@ -704,21 +749,10 @@ footer{
       <a class="hero-link" href="https://github.com/PrasannaRamalingam" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="hero-link" href="mailto:rprasannaeee@gmail.com">Email ↗</a>
     </div>
-  </div>
-  <div class="hero-meta">
-    <div class="meta-stat">
-      <div class="meta-num">$6M+</div>
-      <div class="meta-lbl">Business Value</div>
-    </div>
-    <div class="meta-divider"></div>
-    <div class="meta-stat">
-      <div class="meta-num">25K+</div>
-      <div class="meta-lbl">Hours Saved / yr</div>
-    </div>
-    <div class="meta-divider"></div>
-    <div class="meta-stat">
-      <div class="meta-num">15+</div>
-      <div class="meta-lbl">Years Led</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="meta-num">$6M+</div><div class="meta-lbl">Business Value</div></div>
+      <div class="hero-stat"><div class="meta-num">25K+</div><div class="meta-lbl">Hours Saved / Yr</div></div>
+      <div class="hero-stat"><div class="meta-num">15+</div><div class="meta-lbl">Years Experience</div></div>
     </div>
   </div>
 </section>
@@ -728,11 +762,11 @@ footer{
   <div class="reveal">
     <div class="section-label"><div class="section-line"></div><div class="section-eye">Profile</div></div>
     <h2>About <em>Prasanna</em></h2>
-    <p class="about-p">Prasanna is a <strong>Programme Management and Automation Transformation Leader</strong> with 15+ years of experience across enterprise delivery, GenAI enablement, stakeholder management, innovation coaching, operational excellence, and large-scale deployments.</p>
-    <p class="about-p">He has successfully led <strong>GenAI adoption initiatives</strong>, automation programmes, autonomous driving projects for BMW &amp; Audi, enterprise transformation efforts, and social impact initiatives.</p>
+    <p class="about-p">Prasanna is a <strong>Delivery &amp; Transformation Professional</strong> with 15+ years of experience across <strong>Application Development (AD)</strong>, <strong>Application Maintenance Services (AMS)</strong>, <strong>Service Reliability Engineering (SRE)</strong>, Automation, and AI-led Transformation. Throughout his career, he has taken on multiple roles based on client requirements — including <strong>Automation Coach/Consultant, Automation Architect, SRE Lead, and Delivery Lead</strong> — helping organisations improve operational efficiency, reliability, and engineering productivity.</p>
+    <p class="about-p">More recently, he has been driving <strong>GenAI and Agentic AI initiatives</strong> to modernise IT operations through intelligent automation, knowledge management, and AI-powered engineering solutions — including the enterprise deployment of GenWizard across multi-client environments.</p>
     <p class="about-p">His unique blend of <strong>technical depth, programme leadership, and product thinking</strong> makes him an exceptional candidate for senior delivery, transformation, and consulting roles.</p>
     <div class="chips" id="skillChips">
-      <span class="chip">Programme Management</span><span class="chip">Project Management</span><span class="chip">Deployment Lead</span><span class="chip">Stakeholder Management</span><span class="chip">People Management</span><span class="chip">GenAI</span><span class="chip">Agentic AI</span><span class="chip">Automation Consultant</span><span class="chip">Prompt Engineering</span><span class="chip">Software Engineering</span><span class="chip">SDLC / TDLC</span><span class="chip">Agile</span><span class="chip">SAFe</span><span class="chip">ITIL</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Product Management</span><span class="chip">Innovation</span><span class="chip">Delivery Governance</span>
+      <span class="chip">AD &amp; AMS</span><span class="chip">SRE Lead</span><span class="chip">Automation Coach</span><span class="chip">Automation Architect</span><span class="chip">Programme Management</span><span class="chip">Project Management</span><span class="chip">Deployment Lead</span><span class="chip">Stakeholder Management</span><span class="chip">People Management</span><span class="chip">GenAI</span><span class="chip">Agentic AI</span><span class="chip">Automation Consultant</span><span class="chip">Prompt Engineering</span><span class="chip">Engineering Management</span><span class="chip">SDLC / TDLC</span><span class="chip">Agile</span><span class="chip">SAFe</span><span class="chip">ITIL</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Product Management</span><span class="chip">Innovation</span><span class="chip">Delivery Governance</span>
     </div>
     <div class="about-counters">
       <div class="ac"><div class="acnum" id="ac0">0</div><div class="aclbl">Years Experience</div></div>
@@ -806,16 +840,17 @@ footer{
 <section id="certifications">
   <div class="reveal">
     <div class="section-label"><div class="section-line"></div><div class="section-eye">Credentials</div></div>
-    <h2>Certifications &amp; <em>Credentials</em></h2>
+    <h2>Professional <em>Certifications</em></h2>
     <div class="cert-grid">
-      <div class="cert-card"><div class="cert-badge-icon">☁️</div><div class="cert-body"><div class="cert-name">Microsoft Azure Fundamentals</div><div class="cert-code">AZ-900</div><div class="cert-issuer">Microsoft</div></div><div class="cert-tag">Cloud</div></div>
-      <div class="cert-card"><div class="cert-badge-icon">☁</div><div class="cert-body"><div class="cert-name">AWS Solutions Architect</div><div class="cert-code">AWS SAA-C02</div><div class="cert-issuer">Amazon Web Services</div></div><div class="cert-tag">Cloud</div></div>
-      <div class="cert-card"><div class="cert-badge-icon">⚙</div><div class="cert-body"><div class="cert-name">SAFe Agilist</div><div class="cert-code">SA 6.0</div><div class="cert-issuer">Scaled Agile Inc.</div></div><div class="cert-tag">Agile</div></div>
-      <div class="cert-card"><div class="cert-badge-icon">🔄</div><div class="cert-body"><div class="cert-name">Certified Scrum Master</div><div class="cert-code">CSM</div><div class="cert-issuer">Scrum Alliance</div></div><div class="cert-tag">Agile</div></div>
-      <div class="cert-card"><div class="cert-badge-icon">📋</div><div class="cert-body"><div class="cert-name">IT Service Management</div><div class="cert-code">ITIL v4</div><div class="cert-issuer">Axelos / PeopleCert</div></div><div class="cert-tag">ITSM</div></div>
-      <div class="cert-card"><div class="cert-badge-icon">🤖</div><div class="cert-body"><div class="cert-name">RPA Professional</div><div class="cert-code">AA — Automation Anywhere</div><div class="cert-issuer">Automation Anywhere</div></div><div class="cert-tag">Automation</div></div>
-      <div class="cert-card"><div class="cert-badge-icon">📈</div><div class="cert-body"><div class="cert-name">Lean Practitioner &amp; Guide</div><div class="cert-code">Lean Six Sigma</div><div class="cert-issuer">Lean Management</div></div><div class="cert-tag">Process</div></div>
-      <div class="cert-card"><div class="cert-badge-icon">🤖</div><div class="cert-body"><div class="cert-name">GitHub Copilot</div><div class="cert-code">GH-300</div><div class="cert-issuer">GitHub / Microsoft</div></div><div class="cert-tag">AI Dev</div></div><div class="cert-card"><div class="cert-badge-icon">🎓</div><div class="cert-body"><div class="cert-name">MBA — Project Management</div><div class="cert-code">International MBA</div><div class="cert-issuer">UBI Brussels, Belgium</div></div><div class="cert-tag">Education</div></div>
+      <div class="cert-card featured"><div class="cert-badge-icon">CCA</div><div class="cert-body"><div class="cert-name">Claude Certified Architect – Foundations</div><div class="cert-code">CCAR-F</div><div class="cert-issuer">Anthropic · Latest certification</div></div><div class="cert-tag">New</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">AZ</div><div class="cert-body"><div class="cert-name">Microsoft Azure Fundamentals</div><div class="cert-code">AZ-900</div><div class="cert-issuer">Microsoft</div></div><div class="cert-tag">Cloud</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">AWS</div><div class="cert-body"><div class="cert-name">AWS Solutions Architect</div><div class="cert-code">AWS SAA-C02</div><div class="cert-issuer">Amazon Web Services</div></div><div class="cert-tag">Cloud</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">SAFe</div><div class="cert-body"><div class="cert-name">SAFe Agilist</div><div class="cert-code">SA 6.0</div><div class="cert-issuer">Scaled Agile Inc.</div></div><div class="cert-tag">Agile</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">CSM</div><div class="cert-body"><div class="cert-name">Certified Scrum Master</div><div class="cert-code">CSM</div><div class="cert-issuer">Scrum Alliance</div></div><div class="cert-tag">Agile</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">ITIL</div><div class="cert-body"><div class="cert-name">IT Service Management</div><div class="cert-code">ITIL v4</div><div class="cert-issuer">Axelos / PeopleCert</div></div><div class="cert-tag">ITSM</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">RPA</div><div class="cert-body"><div class="cert-name">RPA Professional</div><div class="cert-code">AA — Automation Anywhere</div><div class="cert-issuer">Automation Anywhere</div></div><div class="cert-tag">Automation</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">LSS</div><div class="cert-body"><div class="cert-name">Lean Practitioner &amp; Guide</div><div class="cert-code">Lean Six Sigma</div><div class="cert-issuer">Lean Management</div></div><div class="cert-tag">Process</div></div>
+      <div class="cert-card"><div class="cert-badge-icon">GH</div><div class="cert-body"><div class="cert-name">GitHub Copilot</div><div class="cert-code">GH-300</div><div class="cert-issuer">GitHub / Microsoft</div></div><div class="cert-tag">AI Dev</div></div><div class="cert-card"><div class="cert-badge-icon">MBA</div><div class="cert-body"><div class="cert-name">MBA — Project Management</div><div class="cert-code">International MBA</div><div class="cert-issuer">UBI Brussels, Belgium</div></div><div class="cert-tag">Education</div></div>
     </div>
   </div>
 </section>
@@ -834,7 +869,7 @@ footer{
           <div><div class="cbn">PrasannaBot — AI Recruiter Assistant</div><div class="cbs">Online &amp; ready to answer</div></div>
         </div>
         <div class="cmsgs" id="chatMsgs">
-          <div class="msg bot"><div class="mic">🤖</div><div class="mbub">Hi — I'm PrasannaBot. I know Prasanna's full career across 12 years of programme management and GenAI leadership. Click any question on the left or type your own below.</div></div>
+          <div class="msg bot"><div class="mic">🤖</div><div class="mbub">Hi — I'm PrasannaBot. I know Prasanna's full career across 15+ years of delivery, transformation and GenAI leadership. Pick a question or type your own below.</div></div>
         </div>
         <div class="cqq">
           <button class="cq" onclick="qSend(this)">Key achievements?</button>
@@ -862,22 +897,22 @@ footer{
       <button class="ptab" onclick="switchPlan(2,this)">Days 61–90 · Scale</button>
     </div>
     <div class="ppanel active" id="pp0">
-      <div class="pi"><div class="piico">👥</div><div class="pit">Stakeholder Mapping</div><div class="pid">Identify all key stakeholders — internal, external, cross-functional. Build relationship maps and communication cadences.</div></div>
-      <div class="pi"><div class="piico">🔍</div><div class="pit">Discovery &amp; Listening</div><div class="pid">Deep-dive sessions with teams, clients, and leadership to understand pain points, priorities, and processes.</div></div>
-      <div class="pi"><div class="piico">📋</div><div class="pit">Current State Assessment</div><div class="pid">Audit delivery health, automation maturity, team structure, tooling, and governance models.</div></div>
-      <div class="pi"><div class="piico">🎯</div><div class="pit">Goal Alignment</div><div class="pid">Align team objectives with org KPIs. Define success metrics and establish baseline for measurement.</div></div>
+      <div class="pi"><div class="piico">01</div><div class="pit">Stakeholder Mapping</div><div class="pid">Identify all key stakeholders — internal, external, cross-functional. Build relationship maps and communication cadences.</div></div>
+      <div class="pi"><div class="piico">02</div><div class="pit">Discovery &amp; Listening</div><div class="pid">Deep-dive sessions with teams, clients, and leadership to understand pain points, priorities, and processes.</div></div>
+      <div class="pi"><div class="piico">03</div><div class="pit">Current State Assessment</div><div class="pid">Audit delivery health, automation maturity, team structure, tooling, and governance models.</div></div>
+      <div class="pi"><div class="piico">04</div><div class="pit">Goal Alignment</div><div class="pid">Align team objectives with org KPIs. Define success metrics and establish baseline for measurement.</div></div>
     </div>
     <div class="ppanel" id="pp1">
-      <div class="pi"><div class="piico">⚡</div><div class="pit">Quick Wins</div><div class="pid">Execute 2–3 high-visibility improvements that build credibility and demonstrate immediate value.</div></div>
-      <div class="pi"><div class="piico">🛡</div><div class="pit">Risk Mitigation</div><div class="pid">Establish risk registers, escalation paths, and mitigation playbooks. Address blockers proactively.</div></div>
-      <div class="pi"><div class="piico">📄</div><div class="pit">Governance Framework</div><div class="pid">Implement delivery governance — cadences, dashboards, RACI matrices, and reporting structures.</div></div>
-      <div class="pi"><div class="piico">📈</div><div class="pit">Delivery Alignment</div><div class="pid">Align sprint cycles with business milestones. Clear owners, timelines, and dependency maps.</div></div>
+      <div class="pi"><div class="piico">01</div><div class="pit">Quick Wins</div><div class="pid">Execute 2–3 high-visibility improvements that build credibility and demonstrate immediate value.</div></div>
+      <div class="pi"><div class="piico">02</div><div class="pit">Risk Mitigation</div><div class="pid">Establish risk registers, escalation paths, and mitigation playbooks. Address blockers proactively.</div></div>
+      <div class="pi"><div class="piico">03</div><div class="pit">Governance Framework</div><div class="pid">Implement delivery governance — cadences, dashboards, RACI matrices, and reporting structures.</div></div>
+      <div class="pi"><div class="piico">04</div><div class="pit">Delivery Alignment</div><div class="pid">Align sprint cycles with business milestones. Clear owners, timelines, and dependency maps.</div></div>
     </div>
     <div class="ppanel" id="pp2">
-      <div class="pi"><div class="piico">🚀</div><div class="pit">Scale Improvements</div><div class="pid">Roll out successful pilots at scale — automation frameworks, process improvements, governance models.</div></div>
-      <div class="pi"><div class="piico">🤖</div><div class="pit">Automation Opportunities</div><div class="pid">Identify and prioritise automation use cases. Build business cases and deliver measurable efficiency gains.</div></div>
-      <div class="pi"><div class="piico">💰</div><div class="pit">Value Realisation</div><div class="pid">Measure and communicate business value. Build ROI dashboards and success stories for exec stakeholders.</div></div>
-      <div class="pi"><div class="piico">🗺</div><div class="pit">Transformation Roadmap</div><div class="pid">Present 12-month roadmap — GenAI adoption, automation maturity, capability building, strategic milestones.</div></div>
+      <div class="pi"><div class="piico">01</div><div class="pit">Scale Improvements</div><div class="pid">Roll out successful pilots at scale — automation frameworks, process improvements, governance models.</div></div>
+      <div class="pi"><div class="piico">02</div><div class="pit">Automation Opportunities</div><div class="pid">Identify and prioritise automation use cases. Build business cases and deliver measurable efficiency gains.</div></div>
+      <div class="pi"><div class="piico">03</div><div class="pit">Value Realisation</div><div class="pid">Measure and communicate business value. Build ROI dashboards and success stories for exec stakeholders.</div></div>
+      <div class="pi"><div class="piico">04</div><div class="pit">Transformation Roadmap</div><div class="pid">Present 12-month roadmap — GenAI adoption, automation maturity, capability building, strategic milestones.</div></div>
     </div>
   </div>
 </section>
@@ -888,12 +923,12 @@ footer{
     <div class="section-label"><div class="section-line"></div><div class="section-eye">Recognition</div></div>
     <h2>Awards &amp; <em>Achievements</em></h2>
     <div class="agrid">
-      <div class="acard"><div class="aic">🏆</div><div><div class="at">ACE Award ×2</div><div class="ad">Won twice at Accenture — delivery execution excellence and CSR leadership in Bengaluru region.</div></div></div>
-      <div class="acard"><div class="aic">💻</div><div><div class="at">Hackathon Winner — 1st Prize</div><div class="ad">1st Prize in 36-hour coding hackathon by PCMC, Pune — competing among 90 teams.</div></div></div>
-      <div class="acard"><div class="aic">💡</div><div><div class="at">Enterprise Innovation Coach</div><div class="ad">Enterprise Idea Coach at Accenture — mentoring innovation submissions and driving solution thinking at org level.</div></div></div>
-      <div class="acard"><div class="aic">💧</div><div><div class="at">CSR Team Leadership</div><div class="ad">Head of CSR CC Team — driving enterprise-level engagement, NGO partnerships, and social impact at scale.</div></div></div>
-      <div class="acard"><div class="aic">🌿</div><div><div class="at">Sustainability Innovation — Runner-Up</div><div class="ad">Runner-Up in Sustainability Innovation Challenge 2022, sponsored by BP Energy.</div></div></div>
-      <div class="acard"><div class="aic">🎉</div><div><div class="at">HERE Technologies Awards</div><div class="ad">Rising Star (2017), Pioneer Award (2018), Innovation Leader recognition (2019).</div></div></div>
+      <div class="acard"><div class="aic">ACE</div><div><div class="at">ACE Award ×2</div><div class="ad">Won twice at Accenture — delivery execution excellence and CSR leadership in Bengaluru region.</div></div></div>
+      <div class="acard"><div class="aic">1st</div><div><div class="at">Hackathon Winner — 1st Prize</div><div class="ad">1st Prize in 36-hour coding hackathon by PCMC, Pune — competing among 90 teams.</div></div></div>
+      <div class="acard"><div class="aic">IC</div><div><div class="at">Enterprise Innovation Coach</div><div class="ad">Enterprise Idea Coach at Accenture — mentoring innovation submissions and driving solution thinking at org level.</div></div></div>
+      <div class="acard"><div class="aic">CSR</div><div><div class="at">CSR Team Leadership</div><div class="ad">Head of CSR CC Team — driving enterprise-level engagement, NGO partnerships, and social impact at scale.</div></div></div>
+      <div class="acard"><div class="aic">RU</div><div><div class="at">Sustainability Innovation — Runner-Up</div><div class="ad">Runner-Up in Sustainability Innovation Challenge 2022, sponsored by BP Energy.</div></div></div>
+      <div class="acard"><div class="aic">HERE</div><div><div class="at">HERE Technologies Awards</div><div class="ad">Rising Star (2017), Pioneer Award (2018), Innovation Leader recognition (2019).</div></div></div>
     </div>
   </div>
 </section>
@@ -922,7 +957,7 @@ footer{
   <div class="reveal">
     <div class="section-label" style="justify-content:center"><div class="section-line"></div><div class="section-eye">Final Word</div><div class="section-line"></div></div>
     <h2 style="text-align:center;margin-top:10px;">Why Recruiters <em>Remember</em> Prasanna</h2>
-    <p class="tsub">The rare combination of deep programme delivery, hands-on GenAI expertise, product builder mindset, and genuine social impact leadership — all in one senior professional.</p>
+    <p class="tsub">The rare combination of deep programme delivery, applied GenAI expertise, product builder mindset, and genuine social impact leadership — all in one senior professional.</p>
     <div class="tchips">
       <div class="tchip">Programme Leadership</div>
       <div class="tchip">GenAI Expertise</div>
@@ -941,7 +976,7 @@ footer{
 </section>
 
 <footer>
-  <div><div class="fn">Prasanna <em>R</em></div><div class="fc">Programme Manager · GenAI Consultant · Product Builder · Bengaluru, India</div></div>
+  <div><div class="fn">Prasanna <em>R</em></div><div class="fc">Delivery Transformation Leader · Program Manager · Engineering Manager · AD &amp; AMS · GenAI &amp; Agentic AI · Product Builder · Bengaluru, India</div></div>
   <div class="fc">&copy; 2026 All rights reserved.</div>
 </footer>
 
@@ -993,6 +1028,8 @@ var QS=[
   "Business value delivered",
   "Industries he worked in",
   "Transformation Manager experience",
+  "Engineering Manager experience",
+  "Coding & technical knowledge",
   "Tell me about Wonderly",
   "Tell me about Karigari",
   "Tell me about OpsDNA",
@@ -1021,13 +1058,16 @@ try{
 
 // ── SMART ANSWERS ──
 var ANSWERS={
-  "tell me about prasanna":"Prasanna R. is a Programme Management and Automation Transformation Leader with 15+ years of experience. He currently leads GenAI deployments at Accenture Solutions, delivering $6M+ in business value and saving 25K+ hours annually. Previously he led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. He also independently builds AI products — including Wonderly, OpsDNA, Karigari, Cluely AI, NutriLens AI and SLA Breach Predictor.",
+  "tell me about prasanna":"Prasanna R. is a Delivery and Transformation Professional with 15+ years of experience across Application Development (AD), Application Maintenance Services (AMS), Service Reliability Engineering (SRE), Automation, and AI-led Transformation. Throughout his career, he has taken on multiple roles based on client requirements — including Automation Coach/Consultant, Automation Architect, SRE Lead, and Delivery Lead — helping organisations improve operational efficiency, reliability, and engineering productivity. More recently, he has been driving GenAI and Agentic AI initiatives to modernise IT operations through intelligent automation, knowledge management, and AI-powered engineering solutions. He also independently builds AI products including Wonderly, OpsDNA, Karigari, Cluely AI, NutriLens AI and SLA Breach Predictor.",
   "why should we hire him":"Prasanna brings a rare combination: deep programme delivery expertise ($6M+ value delivered), hands-on GenAI leadership, product builder mindset (7 live products), and exceptional stakeholder management. He doesn't just manage programmes — he transforms them. He has led Autonomous Driving projects for BMW and Audi, driven enterprise GenAI adoption at Accenture, and independently builds AI products. A proven leader, innovation coach, and serial builder.",
   "programme management experience":"Prasanna has 15+ years of end-to-end programme management across GenAI platform deployments, automotive AI/ML projects, and industrial automation. He holds SAFe Agilist, CSM, ITIL v4, Lean Practitioner certifications and an MBA in Project Management (UBI Brussels). He has delivered consistently across Agile, Scrum, and Waterfall environments for global enterprise clients.",
   "genai initiatives he led":"At Accenture, Prasanna led the enterprise-wide deployment of GenWizard (GenAI &amp; Agentic AI platform) across multi-client environments, delivering $6M+ in savings and reducing 25K+ hours/year. He defines GenAI enablement strategies, conducts automation maturity assessments, and serves as a Trusted GenAI SME advising delivery leadership. He has also independently built 7 live products: SLA Breach Predictor, Runbook Generator, OpsDNA, Wonderly (EdTech), Karigari, Cluely AI, and NutriLens AI.",
   "business value delivered":"Prasanna has delivered: $6M+ operational savings from GenAI deployments, 25K+ hours reduced annually through automation, 20K+ hours saved via enterprise tracking platform (1,000+ users), 35% reporting accuracy improvement, 40% faster root-cause resolution from his 25-member analytics team, and 15K+ hours annual productivity gains from the Innovation Framework adopted by 300+ users.",
   "industries he worked in":"Prasanna has worked across Technology Consulting, Location Intelligence, and Industrial Automation. At Accenture he serves global enterprise clients across multiple verticals. At HERE Technologies he led Autonomous Driving and Location Data projects for BMW and Audi. Earlier he led industrial automation projects at Gandhi Automations and fire safety projects at Ceasefire Industries.",
-  "transformation manager experience":"Prasanna is a strong fit for a Transformation Manager role. Here is how his experience maps directly:<br><br><strong>1. Delivery Transformation and Productivity</strong> — At Accenture, Prasanna owns and drives productivity improvement across engagements, deploying GenAI, Agentic AI, AIOps, and automation levers. He has delivered $6M+ in business value and eliminated 25K+ hours of manual effort annually.<br><br><strong>2. Contribution Margin and Cost Optimization</strong> — He leads automation roadmaps that drive 25–40% process efficiency improvements, manages financial impact of transformation programmes, and tracks ROI from deployed assets.<br><br><strong>3. Industrialization and Asset Adoption</strong> — He led the enterprise-wide rollout of GenWizard (GenAI and Agentic AI platform) including training, change management, and adoption across multi-client environments with measurable ROI realization.<br><br><strong>4. AI Adoption</strong> — Prasanna defines and executes AI-driven transformation strategies, identifies and deploys AI-powered use cases, and acts as end-to-end programme manager for transformation initiatives.<br><br><strong>5. Governance and Service Excellence</strong> — He monitors KPIs, SLAs, and delivery performance, governs transformation execution, and drives continuous improvement through data-driven insights across AMS processes.<br><br><strong>6. Stakeholder Management</strong> — He manages senior stakeholders including Client CXOs and Accenture leadership, acts as trusted partner to Engagement Managers, and collaborates with CoEs, delivery teams, and presales.<br><br><strong>Certifications:</strong> ITIL v4, SAFe Agilist, Lean Practitioner, CSM, AWS, Azure, GitHub Copilot (GH-300) — all directly aligned to transformation methodology requirements.",
+  "transformation manager experience":"Prasanna is a strong fit for a Transformation Manager role. Here is how his experience maps directly:<br><br><strong>1. Delivery Transformation and Productivity</strong> — At Accenture, Prasanna owns and drives productivity improvement across engagements, deploying GenAI, Agentic AI, AIOps, and automation levers. He has delivered $6M+ in business value and eliminated 25K+ hours of manual effort annually.<br><br><strong>2. Contribution Margin and Cost Optimization</strong> — He leads automation roadmaps that drive 25–40% process efficiency improvements, manages financial impact of transformation programmes, and tracks ROI from deployed assets.<br><br><strong>3. Industrialization and Asset Adoption</strong> — He led the enterprise-wide rollout of GenWizard (GenAI and Agentic AI platform) including training, change management, and adoption across multi-client environments with measurable ROI realization.<br><br><strong>4. AI Adoption</strong> — Prasanna defines and executes AI-driven transformation strategies, identifies and deploys AI-powered use cases, and acts as end-to-end programme manager for transformation initiatives.<br><br><strong>5. Governance and Service Excellence</strong> — He monitors KPIs, SLAs, and delivery performance, governs transformation execution, and drives continuous improvement through data-driven insights across AMS processes.<br><br><strong>6. Stakeholder Management</strong> — He manages senior stakeholders including Client CXOs and Accenture leadership, acts as trusted partner to Engagement Managers, and collaborates with CoEs, delivery teams, and presales.<br><br><strong>Certifications:</strong> ITIL v4, SAFe Agilist, Lean Practitioner, CSM, AWS, Azure, GitHub Copilot (GH-300), Claude Certified Architect – Foundations (CCAR-F) — all directly aligned to transformation methodology requirements.",
+  "engineering manager experience":"Prasanna's strength is <strong>engineering leadership</strong> rather than hands-on coding. Across 15+ years in Application Development (AD) and Application Maintenance Services (AMS), he has led engineering delivery end to end:<br><br><strong>Technical understanding</strong> — comfortable with software architecture, SDLC/TDLC, Agile and SAFe delivery, and technical trade-off discussions with engineers and architects.<br><br><strong>Development &amp; delivery</strong> — led an AI/ML autonomous driving team of 20+ for BMW and Audi (Lane Model, Localization) and built and led a 25-member automation analytics team.<br><br><strong>Cloud &amp; platforms</strong> — AWS Solutions Architect and Azure certified; led the enterprise deployment of GenWizard, a GenAI &amp; Agentic AI platform, across multi-client environments.<br><br><strong>Testing, quality &amp; reliability</strong> — works across SRE, ITIL-based service management, incident and problem management, and automation; has served as Automation Architect and SRE Lead.<br><br><strong>AI engineering</strong> — GitHub Copilot (GH-300) and Claude Certified Architect – Foundations (CCAR-F) certified.<br><br>In short: he knows what good engineering looks like, asks the right questions, removes blockers and drives outcomes through strong teams.",
+  "coding & technical knowledge":"Prasanna is an <strong>engineering manager and delivery leader</strong> rather than a full-time hands-on developer — and that is where his strength lies. He understands the technical side well enough to lead it: software architecture and SDLC/TDLC, development practices, cloud (AWS Solutions Architect, Azure certified), testing and quality, and reliability (SRE, ITIL, automation). He has led engineering teams of 20+, can follow technical and development discussions, challenge estimates, and unblock teams.<br><br>For hands-on building he leans on modern AI-assisted tools — he is GitHub Copilot (GH-300) and Claude Certified Architect – Foundations (CCAR-F) certified, and uses them to prototype products such as Wonderly. For deep coding, he builds strong engineers around him and leads them to deliver.",
+  "claude certification":"Prasanna recently earned the <strong>Claude Certified Architect – Foundations (CCAR-F)</strong> certification from Anthropic, which validates sound architectural and trade-off decisions when designing production-grade solutions with Claude. He also holds GitHub Copilot (GH-300). Both complement his GenAI and Agentic AI delivery work at Accenture.",
   "tell me about wonderly":"Wonderly is an EdTech product Prasanna built that transforms any school lesson into an immersive learning adventure for kids aged 5–15. Upload a subject in any form — PDF, textbook page, or just a topic — and Wonderly instantly generates interactive games, quizzes, short notes, stories, and flashcards from it. It combines AI-powered content generation with personalised learning paths, making curriculum feel like play. With its content engine and personalisation depth, Wonderly has the foundation to scale into a full commercial EdTech product. Live at wonderlyy.lovable.app.",
   "tell me about karigari":"Karigari is a social impact marketplace Prasanna built to empower NGOs and artisans with digital storefronts — bridging traditional craftsmanship with modern e-commerce. It reflects his personal commitment to technology for social good, complementing his CSR leadership at Accenture. Available on GitHub at github.com/PrasannaRamalingam/karigari.",
   "tell me about opsdna":"OpsDNA is an Operational Intelligence Platform Prasanna built to unify operational data and surface actionable insights for enterprise delivery teams. It is live at prasannaramalingam.github.io/OpsDNA and available on GitHub. It demonstrates his ability to identify enterprise pain points and deliver production-quality solutions independently.",
@@ -1045,6 +1085,15 @@ function getSmartAnswer(msg){
   if(m.includes("wonderly")||m.includes("wonderlyy")||m.includes("edtech")||m.includes("learning game"))
     return "Wonderly is an EdTech product Prasanna built that transforms any school lesson into an immersive learning adventure for kids aged 5u201315. Upload a subject in any form u2014 PDF, textbook page, or just a topic u2014 and Wonderly instantly generates interactive games, quizzes, short notes, stories, and flashcards from it. It combines AI-powered content generation with personalised learning paths, making curriculum feel like play. With its content engine and personalisation depth, Wonderly has the foundation to scale into a full commercial EdTech product. Live at <strong>wonderlyy.lovable.app</strong>.";
 
+  if(m.includes('claude')||m.includes('ccar')||m.includes('copilot')||m.includes('gh-300'))
+    return ANSWERS['claude certification'];
+
+  if(m.includes('engineering manager')||m.includes('engineering management')||m.includes('engineering leader'))
+    return ANSWERS['engineering manager experience'];
+
+  if(!m.includes('hackathon')&&(/\bcod(e|ing|er)\b/.test(m)||m.includes('programming')||m.includes('developer')||m.includes('hands-on')||m.includes('hands on')||m.includes('technical knowledge')||m.includes('technical skill')||m.includes('technical background')||m.includes('tech stack')||m.includes('software engineer')))
+    return ANSWERS['coding & technical knowledge'];
+
   if(m.includes('transformation manager')||m.includes('transformation experience')||m.includes('delivery transformation')||m.includes('contribution margin')||m.includes('transformation role')||m.includes('industriali')||m.includes('zeroops')||m.includes('left shift')||m.includes('aiops')||m.includes('fma')||m.includes('transformation fit')||m.includes('transformation background'))
     return ANSWERS['transformation manager experience'];
 
@@ -1061,7 +1110,7 @@ function getSmartAnswer(msg){
     return "Prasanna is an excellent fit for Programme Management roles. He has 15+ years of end-to-end PM experience spanning GenAI platform deployments, automotive AI/ML projects, and industrial automation. He holds SAFe Agilist, CSM, ITIL v4, Lean Practitioner certifications and an MBA in Project Management (UBI Brussels). He has delivered across Agile, Scrum, and Waterfall environments for global enterprise clients.";
 
   if(m.includes('tool')||m.includes('tech')||m.includes('software')||m.includes('platform')||m.includes('uses'))
-    return "Prasanna is proficient in JIRA, Confluence, MS Project, Visio, MS Office Suite, AWS (SAA-C02 certified), Azure (AZ-900 certified), SAP MM, and RPA (Automation Anywhere). He also works with GenAI platforms including GenWizard, and has built full-stack AI products using React and Supabase.";
+    return "Prasanna is proficient in JIRA, Confluence, MS Project, Visio, MS Office Suite, AWS (SAA-C02 certified), Azure (AZ-900 certified), SAP MM, and RPA (Automation Anywhere). He also works with GenAI platforms including GenWizard, and builds AI products using AI-assisted platforms such as Lovable and GitHub Copilot.";
 
   if(m.includes('business value')||m.includes('value deliver')||m.includes('impact')||m.includes('result')||m.includes('roi'))
     return "Prasanna has delivered: $6M+ in operational savings from GenAI deployments, 25K+ hours reduced annually through automation, 20K+ hours saved via enterprise tracking platform for 1,000+ users, 35% reporting accuracy improvement, 40% faster root-cause resolution from his 25-member analytics team, and 15K+ hours annual productivity gains from an Innovation Framework adopted by 300+ users.";
@@ -1073,7 +1122,7 @@ function getSmartAnswer(msg){
     return "You can reach Prasanna at <strong>rprasannaeee@gmail.com</strong> or connect on LinkedIn at <strong>linkedin.com/in/prasanna-r-7608683b</strong>. He is based in Bengaluru, India and is open to senior roles in Programme Management, GenAI Consulting, and Automation Transformation.";
 
   if(m.includes('cert')||m.includes('qualif')||m.includes('degree')||m.includes('mba')||m.includes('safe')||m.includes('csm')||m.includes('itil'))
-    return "Prasanna holds: SAFe Agilist, AWS SAA-C02, AZ-900 Azure, CSM (Scrum Master), ITIL v4, RPA Professional (Automation Anywhere), Lean Practitioner & Guide, GitHub Copilot (GH-300), SAP MM, and an MBA in Project Management from United Business Institute (UBI), Brussels, Belgium.";
+    return "Prasanna holds: Claude Certified Architect – Foundations (CCAR-F, Anthropic), SAFe Agilist, AWS SAA-C02, AZ-900 Azure, CSM (Scrum Master), ITIL v4, RPA Professional (Automation Anywhere), Lean Practitioner & Guide, GitHub Copilot (GH-300), SAP MM, and an MBA in Project Management from United Business Institute (UBI), Brussels, Belgium.";
 
   if(m.includes('project')||m.includes('product')||m.includes('built')||m.includes('app')||m.includes('portfolio'))
     return "Prasanna has built 7 live products: SLA Breach Predictor (AI-driven SLA risk prediction), Runbook Generator (AI automated runbooks), OpsDNA (live Operational Intelligence Platform), Karigari (NGO/artisan digital marketplace), Cluely AI (live AI discovery game), NutriLens AI (live AI nutrition tracker for Indian foods), and Wonderly (EdTech platform that transforms any school lesson into games, quizzes, stories and flashcards for kids aged 5–15).";
@@ -1113,7 +1162,7 @@ function getSmartAnswer(msg){
     return "Prasanna's growth area is <strong>slowing down to delegate more</strong> — his strong bias for execution and ownership sometimes means he takes on more than he needs to. He actively works on this by building strong, empowered teams and trusting them with ownership. His Innovation Framework at Accenture (adopted by 300+ users) is a direct outcome of shifting from doing to enabling.";
 
   if(m.includes('tell me about yourself')||m.includes('introduce yourself')||m.includes('walk me through')||m.includes('your background'))
-    return "I'm Prasanna R., a Programme Management and Automation Transformation Leader with 15+ years of experience. I currently lead GenAI and automation deployment programmes at Accenture, where I've delivered $6M+ in business value and saved 25K+ hours annually. Before this I led Autonomous Driving AI/ML projects for BMW and Audi at HERE Technologies. Beyond my corporate role, I independently build AI products — including Wonderly, OpsDNA, Karigari, Cluely AI and NutriLens AI. I'm passionate about combining programme leadership, GenAI strategy, and product thinking to deliver real business outcomes.";
+    return "I'm Prasanna R., a Delivery and Transformation Professional with 15+ years of experience across Application Development (AD), Application Maintenance Services (AMS), Service Reliability Engineering (SRE), Automation, and AI-led Transformation. Throughout my career, I've taken on multiple roles based on client requirements — Automation Coach/Consultant, Automation Architect, SRE Lead, and Delivery Lead — helping organisations improve operational efficiency, reliability, and engineering productivity. More recently, I've been driving GenAI and Agentic AI initiatives at Accenture, delivering $6M+ in business value and saving 25K+ hours annually. Beyond my corporate role, I independently build AI products including Wonderly, OpsDNA, Karigari, Cluely AI and NutriLens AI.";
 
   if(m.includes('5 years')||m.includes('five years')||m.includes('see yourself')||m.includes('future goal'))
     return "In the next 3–5 years, Prasanna aims to step into a <strong>Senior Director or VP-level Program/Transformation role</strong> — leading large-scale GenAI and digital transformation programmes across global enterprises. He also aims to scale his AI products (Wonderly, OpsDNA, Karigari, NutriLens AI) into full ventures that deliver measurable social and business impact.";
